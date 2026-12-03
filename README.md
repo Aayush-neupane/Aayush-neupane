@@ -42,57 +42,99 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://aayushnp.com/project/11"><strong>Pana</strong></a><br>
-      <sub>Zero-code website builder: pick a designed site, drop in content, tune variants and palettes, publish in minutes.</sub><br>
-      <sub><code>Next.js</code> <code>Supabase</code></sub>
+      <a href="https://aayushnp.com/project/11">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/11-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/11-light.svg">
+          <img src="./assets/projects/11-light.svg" alt="Pana — zero-code website builder built with Next.js, React, TypeScript and Prisma" width="100%">
+        </picture>
+      </a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://aayushnp.com/project/7"><strong>Sajilo Damak</strong></a><br>
-      <sub>On-demand local services marketplace for Damak, Jhapa: verified pros, direct booking and quote requests.</sub><br>
-      <sub><code>React</code> <code>Supabase</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://crystalcabindetailing.ca/"><strong>Crystal Cabin Detailing</strong></a><br>
-      <sub>Booking site for a Canadian car-detailing business: packages, a proof-of-work gallery, and scheduling.</sub><br>
-      <sub><code>React</code> <code>TypeScript</code> <code>GSAP</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://www.excurion.com/"><strong>Excurion</strong></a><br>
-      <sub>Virtual classroom with live sessions and an infinite collaborative whiteboard, built to stay out of the way.</sub><br>
-      <sub><code>React</code> <code>TypeScript</code></sub>
+      <a href="https://aayushnp.com/project/7">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/7-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/7-light.svg">
+          <img src="./assets/projects/7-light.svg" alt="Sajilo Damak — services marketplace built with React, TypeScript, Express and PostgreSQL" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://cube-sim.aayushnp.com"><strong>AURORA Cube</strong></a><br>
-      <sub>Interactive 3D Rubik's Cube studio: scrambles, a step-by-step solve guide, timer and stats.</sub><br>
-      <sub><code>React</code> <code>Three.js</code></sub>
+      <a href="https://crystalcabindetailing.ca/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg">
+          <img src="./assets/projects/1-light.svg" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
+        </picture>
+      </a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://signature.aayushnp.com"><strong>Signature</strong></a><br>
-      <sub>Draw a signature, download a cropped transparent PNG. Stabilized strokes, everything local.</sub><br>
-      <sub><code>Canvas</code> <code>Vanilla JS</code></sub>
+      <a href="https://www.excurion.com/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/3-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/3-light.svg">
+          <img src="./assets/projects/3-light.svg" alt="Excurion — virtual classroom with a collaborative whiteboard, built with React, TypeScript and tldraw" width="100%">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://cube-sim.aayushnp.com">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg">
+          <img src="./assets/projects/9-light.svg" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
+        </picture>
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://signature.aayushnp.com">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/114-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/114-light.svg">
+          <img src="./assets/projects/114-light.svg" alt="Signature — draw a signature and download a transparent PNG, built with Canvas and vanilla JavaScript" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
 </table>
 
 <p align="center"><sub>Full case studies at <a href="https://aayushnp.com/#projects">aayushnp.com/projects</a></sub></p>
 
-## 03 — Stack
+## 03 — Skills
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-  <img src="./assets/stack-light.svg" alt="Stack: React, TypeScript, Supabase, Unity, ESP32, GSAP, Three.js" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/skills-light.svg">
+  <img src="./assets/skills-light.svg" alt="Skills: React, TypeScript, Next.js, Tailwind CSS, Framer Motion, GSAP, Node.js, Express, PostgreSQL, Supabase, Prisma, Neon, Git, Vite, Figma, Linux, Docker, Cloudflare, Unity, C#, Three.js, Python, ESP32 and tldraw" width="100%">
 </picture>
 
-## 04 — Now
+## 04 — Languages
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/languages-light.svg">
+  <img src="./assets/languages-light.svg" alt="Languages by code in public repositories: TypeScript, CSS, PLpgSQL, JavaScript, HTML" width="100%">
+</picture>
+
+## 05 — Commits
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/commits-light.svg">
+  <img src="./assets/commits-light.svg" alt="Contribution calendar for the last 12 months with total contributions, current and longest streaks, and active days" width="100%">
+</picture>
+
+<p align="center"><sub>Pulled from the GitHub API and refreshed daily by a scheduled workflow.</sub></p>
+
+## 06 — Now
 
 > **Shipping** [Sajilo Damak](https://aayushnp.com/project/7) — a Damak-only services marketplace. **Learning** offensive-security basics. **Off the clock** — streets, skies and gardens around Jhapa with a camera.
 
-## 05 — Elsewhere
+## 07 — Elsewhere
 
 <p align="center">
   <a href="https://github.com/Aayush-neupane">GitHub</a>
