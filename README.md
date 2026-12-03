@@ -97,13 +97,9 @@
 <p align="center">
   <a href="https://github.com/Aayush-neupane">GitHub</a>
   &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/aayush-neupane-38a9b7240/">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/aayush-neupane-3a9274387/">LinkedIn</a>
   &nbsp;·&nbsp;
   <a href="https://www.instagram.com/aayushh.np">Instagram</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.youtube.com/c/AayushNeupane">YouTube</a>
-  &nbsp;·&nbsp;
-  <a href="https://codepen.io/aayush-neupane">CodePen</a>
 </p>
 
 <br>
