@@ -1,13 +1,10 @@
-<h1 align="center">Aayush Neupane</h1>
-
-<p align="center">
-  <strong>Aayush NP · aayushnp</strong><br>
-  Web &amp; game developer from Jhapa, Nepal
-</p>
-
-<p align="center">
-  <code>React</code> <code>TypeScript</code> <code>Node.js</code> <code>Unity</code> <code>ESP32</code>
-</p>
+<a href="https://aayushnp.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img src="./assets/hero-light.svg" alt="Aayush Neupane — also known as Aayush NP or aayushnp — web and game developer from Jhapa, Nepal" width="100%">
+  </picture>
+</a>
 
 <p align="center">
   <a href="https://aayushnp.com/"><strong>Portfolio</strong></a>
@@ -20,16 +17,6 @@
   &nbsp;·&nbsp;
   <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a>
 </p>
-
-```ts
-const aayush = {
-  role:     "Web & game developer",
-  based:    "Jhapa, Nepal · UTC+05:45",
-  building: "Sajilo Damak — a services marketplace",
-  openTo:   "Freelance web work",
-  learning: "Offensive-security basics",
-} as const;
-```
 
 ---
 
@@ -128,21 +115,13 @@ HTML        █░░░░░░░░░░░░░░░░░░░░░�
 ## 05 — Commits
 
 <!-- COMMITS:START -->
-<p align="center"><strong>222</strong> contributions &nbsp;·&nbsp; <strong>1</strong>-day current streak &nbsp;·&nbsp; <strong>6</strong>-day longest &nbsp;·&nbsp; <strong>22</strong> active days</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/commits-light.svg">
+  <img src="./assets/commits-light.svg" alt="Public contributions in the last 12 months: contribution calendar, current and longest streaks, and active days" width="100%">
+</picture>
 
-<p align="center"><sub>Public contributions · 11 public repos · 10 stars · refreshed daily</sub></p>
-
-```text
-    DEC     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC
-SUN · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · █ · · · · · · · · · ·
-MON · · · · · · · · ▒ · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · ░ · · · · · · · · · ·
-TUE · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · · · · · · · · ·
-WED · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ █ · · · · · · · · · · · · · · ·
-THU · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▓ ▓ · · · · · ░ · · · · · · · · ░
-FRI · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ ▒ · · · · ░ · █ · · · · ▓ · · ·
-SAT · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ ▓ · · ▓ · █ · █ · · · · · · · ·
-    · none   ░ 1–2   ▒ 3–5   ▓ 6–9   █ 10+
-```
+<p align="center"><sub>Public contributions · refreshed daily from the GitHub API</sub></p>
 <!-- COMMITS:END -->
 
 ## 06 — Now
@@ -161,7 +140,10 @@ SAT · · · · · · · · · · · · · · · · · · · · · · · · · �
 
 ---
 
-<p align="center">
-  <strong>Let's build something.</strong><br>
-  <sub>Open for freelance · <a href="https://aayushnp.com/">aayushnp.com</a> · <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></sub>
-</p>
+<a href="https://aayushnp.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
+    <img src="./assets/footer-light.svg" alt="Let's build something — aayushnp.com, open for freelance" width="100%">
+  </picture>
+</a>

@@ -23,6 +23,6 @@ jobs:
           if git diff --quiet -- README.md; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md assets/commits-dark.svg assets/commits-light.svg
           git commit -m "Refresh contribution stats"
           git push
