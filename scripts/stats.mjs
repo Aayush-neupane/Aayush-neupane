@@ -1,14 +1,11 @@
-// Generates the GitHub stats cards used by the profile README.
+// Refreshes the text stats in README.md.
 // Run: GITHUB_TOKEN=... node scripts/stats.mjs
 // The scheduled workflow (.github/workflows/stats.yml) runs this daily.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'assets');
-mkdirSync(out, { recursive: true });
-
 const token = process.env.GITHUB_TOKEN;
 const login = process.env.GITHUB_LOGIN || 'Aayush-neupane';
 if (!token) {
@@ -30,7 +27,7 @@ query($login: String!) {
       nodes {
         stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name color } }
+          edges { size node { name } }
         }
       }
     }
@@ -79,143 +76,70 @@ const stars = repos.nodes.reduce((n, r) => n + r.stargazerCount, 0);
 const languageBytes = new Map();
 for (const repo of repos.nodes) {
   for (const edge of repo.languages.edges) {
-    const name = edge.node.name;
-    languageBytes.set(name, (languageBytes.get(name) || 0) + edge.size);
+    languageBytes.set(edge.node.name, (languageBytes.get(edge.node.name) || 0) + edge.size);
   }
 }
 const totalBytes = [...languageBytes.values()].reduce((a, b) => a + b, 0) || 1;
 const languages = [...languageBytes.entries()]
   .sort((a, b) => b[1] - a[1])
   .slice(0, 5)
-  .map(([name, bytes]) => {
-    const color =
-      repos.nodes
-        .flatMap((r) => r.languages.edges)
-        .find((e) => e.node.name === name)?.node.color || '#888888';
-    return { name, bytes, pct: (bytes / totalBytes) * 100, color };
-  });
+  .map(([name, bytes]) => ({ name, pct: (bytes / totalBytes) * 100 }));
 
-const updated = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-
-const themes = {
-  dark: {
-    bg: '#121316', border: '#26282d', text: '#f0eee9', muted: '#9a9ca3', dim: '#6b6e75',
-    accent: '#e0603f', empty: '#1c1d21',
-  },
-  light: {
-    bg: '#f7efdd', border: '#d9c8a6', text: '#292721', muted: '#6d675f', dim: '#938b7d',
-    accent: '#b54a2c', empty: '#e6d8ba',
-  },
-};
-
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-
-const level = (n, accent, empty) => (n ? accent : empty);
-const levelOpacity = (n) => (n === 0 ? 1 : n < 3 ? 0.25 : n < 6 ? 0.5 : n < 10 ? 0.75 : 1);
+const barWidth = 40;
+const nameWidth = Math.max(...languages.map((l) => l.name.length), 6);
+const languageLines = languages.map((l) => {
+  const filled = Math.round((l.pct / 100) * barWidth);
+  const bar = '█'.repeat(filled) + '░'.repeat(barWidth - filled);
+  return `${l.name.padEnd(nameWidth)}  ${bar}  ${l.pct.toFixed(1).padStart(4)}%`;
+});
+const languagesBlock = ['```text', ...languageLines, '```'].join('\n');
 
 const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-const monthLabels = [];
-let lastLabel = -10;
+const monthChars = Array(weeks.length * 2).fill(' ');
+let lastMonthWeek = -10;
 weeks.forEach((week, wi) => {
   for (const day of week.contributionDays) {
-    const d = new Date(`${day.date}T00:00:00Z`);
-    if (d.getUTCDate() === 1) {
-      if (wi - lastLabel >= 3) {
-        monthLabels.push({ x: 70 + wi * 19, label: monthNames[d.getUTCMonth()] });
-        lastLabel = wi;
-      }
+    const date = new Date(`${day.date}T00:00:00Z`);
+    if (date.getUTCDate() === 1 && wi - lastMonthWeek >= 4) {
+      const label = monthNames[date.getUTCMonth()];
+      for (let i = 0; i < 3; i += 1) monthChars[wi * 2 + i] = label[i];
+      lastMonthWeek = wi;
       break;
     }
   }
 });
 
-const commitsCard = (t) => {
-  const cellX = 70;
-  const cellY = 210;
-  const pitch = 19;
-  const cells = weeks
-    .map((week, wi) =>
-      week.contributionDays
-        .map((day, di) => {
-          const dow = new Date(`${day.date}T00:00:00Z`).getUTCDay();
-          const x = cellX + wi * pitch;
-          const y = cellY + dow * pitch;
-          const o = levelOpacity(day.contributionCount);
-          return `<rect x="${x}" y="${y}" width="15" height="15" rx="3" fill="${level(day.contributionCount, t.accent, t.empty)}" fill-opacity="${o}" />`;
-        })
-        .join('')
-    )
-    .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none" role="img" aria-label="${calendar.totalContributions} public and private contributions in the last year. Current streak ${current} days, longest streak ${longest} days.">
-  <style>
-    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
-    .serif { font-family: Georgia, "Times New Roman", serif; }
-    .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  </style>
-  <rect x="0.5" y="0.5" width="1199" height="399" rx="18" fill="${t.bg}" stroke="${t.border}" />
-  <text x="48" y="48" class="mono" font-size="11" letter-spacing="2.6" fill="${t.accent}">CONTRIBUTIONS — PUBLIC + PRIVATE, LAST 12 MONTHS</text>
-  <text x="1152" y="48" class="mono" font-size="10" letter-spacing="1.6" fill="${t.dim}" text-anchor="end">UPDATED ${updated}</text>
+const glyph = (n) => (n === 0 ? '·' : n <= 2 ? '░' : n <= 5 ? '▒' : n <= 9 ? '▓' : '█');
+const heatRows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((label, dow) => {
+  const cells = weeks.map((week) => `${glyph(week.contributionDays[dow]?.contributionCount || 0)} `).join('');
+  return `${label} ${cells}`.trimEnd();
+});
 
-  <text x="46" y="130" class="serif" font-size="62" letter-spacing="-1" fill="${t.text}">${calendar.totalContributions}</text>
-  <text x="48" y="158" class="mono" font-size="11" letter-spacing="2" fill="${t.muted}">CONTRIBUTIONS</text>
+const commitsBlock = [
+  `<p align="center"><strong>${calendar.totalContributions.toLocaleString('en-US')}</strong> contributions &nbsp;·&nbsp; <strong>${current}</strong>-day current streak &nbsp;·&nbsp; <strong>${longest}</strong>-day longest &nbsp;·&nbsp; <strong>${activeDays}</strong> active days</p>`,
+  '',
+  `<p align="center"><sub>Public + private contributions · ${repos.totalCount} public repos · ${stars} stars · refreshed daily</sub></p>`,
+  '',
+  '```text',
+  `    ${monthChars.join('').trimEnd()}`,
+  ...heatRows,
+  '    · none   ░ 1–2   ▒ 3–5   ▓ 6–9   █ 10+',
+  '```',
+].join('\n');
 
-  <text x="560" y="126" class="serif" font-size="34" fill="${t.text}">${current}</text>
-  <text x="560" y="150" class="mono" font-size="10" letter-spacing="1.8" fill="${t.muted}">CURRENT STREAK</text>
-
-  <text x="760" y="126" class="serif" font-size="34" fill="${t.text}">${longest}</text>
-  <text x="760" y="150" class="mono" font-size="10" letter-spacing="1.8" fill="${t.muted}">LONGEST STREAK</text>
-
-  <text x="960" y="126" class="serif" font-size="34" fill="${t.text}">${activeDays}</text>
-  <text x="960" y="150" class="mono" font-size="10" letter-spacing="1.8" fill="${t.muted}">ACTIVE DAYS</text>
-
-  ${monthLabels.map((m) => `<text x="${m.x}" y="190" class="mono" font-size="9" letter-spacing="1" fill="${t.dim}">${m.label}</text>`).join('')}
-  <text x="48" y="238" class="mono" font-size="9" fill="${t.dim}">MON</text>
-  <text x="48" y="276" class="mono" font-size="9" fill="${t.dim}">WED</text>
-  <text x="48" y="314" class="mono" font-size="9" fill="${t.dim}">FRI</text>
-
-  ${cells}
-
-  <text x="48" y="370" class="mono" font-size="10" letter-spacing="1.6" fill="${t.dim}">${repos.totalCount} PUBLIC REPOS · ${stars} STARS</text>
-  <text x="1000" y="370" class="mono" font-size="9" fill="${t.dim}">LESS</text>
-  ${[0, 1, 4, 8, 12].map((n, i) => `<rect x="${1040 + i * 18}" y="360" width="12" height="12" rx="2" fill="${level(n, t.accent, t.empty)}" fill-opacity="${levelOpacity(n)}" />`).join('')}
-  <text x="1130" y="370" class="mono" font-size="9" fill="${t.dim}">MORE</text>
-</svg>
-`;
-};
-
-const languagesCard = (t) => {
-  const rows = languages
-    .map((l, i) => {
-      const y = 100 + i * 42;
-      const w = Math.max(4, (l.pct / 100) * 820);
-      return `<text x="48" y="${y + 10}" class="mono" font-size="12" letter-spacing="1" fill="${t.text}">${esc(l.name.toUpperCase())}</text>
-  <rect x="210" y="${y}" width="820" height="10" rx="5" fill="${t.border}" />
-  <rect x="210" y="${y}" width="${w}" height="10" rx="5" fill="${l.color}" fill-opacity="0.9" />
-  <text x="1152" y="${y + 10}" class="mono" font-size="12" fill="${t.muted}" text-anchor="end">${l.pct.toFixed(1)}%</text>`;
-    })
-    .join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="Languages by code in public repositories: ${languages.map((l) => `${l.name} ${l.pct.toFixed(1)} percent`).join(', ')}">
-  <style>
-    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
-  </style>
-  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="${t.bg}" stroke="${t.border}" />
-  <text x="48" y="48" class="mono" font-size="11" letter-spacing="2.6" fill="${t.accent}">LANGUAGES — BY CODE IN PUBLIC REPOS</text>
-  <text x="1152" y="48" class="mono" font-size="10" letter-spacing="1.6" fill="${t.dim}" text-anchor="end">${repos.totalCount} REPOS · ${stars} STARS</text>
-  ${rows}
-</svg>
-`;
-};
-
-for (const [name, theme] of Object.entries(themes)) {
-  writeFileSync(join(out, `commits-${name}.svg`), commitsCard(theme));
-  writeFileSync(join(out, `languages-${name}.svg`), languagesCard(theme));
+let readme = readFileSync(join(root, 'README.md'), 'utf8');
+for (const [name, body] of [['LANGUAGES', languagesBlock], ['COMMITS', commitsBlock]]) {
+  const start = `<!-- ${name}:START -->`;
+  const end = `<!-- ${name}:END -->`;
+  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+  if (!re.test(readme)) {
+    console.error(`stats: missing ${name} markers in README.md`);
+    process.exit(1);
+  }
+  readme = readme.replace(re, `${start}\n${body}\n${end}`);
 }
+writeFileSync(join(root, 'README.md'), readme);
 
 console.log(
-  `stats: ${calendar.totalContributions} contributions, ${current}d current streak, ${longest}d longest, ${activeDays} active days, ${repos.totalCount} repos, ${stars} stars -> assets/`
+  `stats: ${calendar.totalContributions} contributions, ${current}d current, ${longest}d longest, ${activeDays} active days, ${repos.totalCount} repos, ${stars} stars`
 );

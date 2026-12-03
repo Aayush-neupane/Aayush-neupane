@@ -1,4 +1,4 @@
-name: Refresh stats cards
+name: Refresh stats
 
 on:
   schedule:
@@ -20,9 +20,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          if git diff --quiet -- assets; then exit 0; fi
+          if git diff --quiet -- README.md; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
-          git commit -m "Refresh stats cards"
+          git add README.md
+          git commit -m "Refresh contribution stats"
           git push
