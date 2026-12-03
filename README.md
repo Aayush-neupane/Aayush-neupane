@@ -128,19 +128,19 @@ HTML        █░░░░░░░░░░░░░░░░░░░░░�
 ## 05 — Commits
 
 <!-- COMMITS:START -->
-<p align="center"><strong>1,478</strong> contributions &nbsp;·&nbsp; <strong>1</strong>-day current streak &nbsp;·&nbsp; <strong>21</strong>-day longest &nbsp;·&nbsp; <strong>78</strong> active days</p>
+<p align="center"><strong>222</strong> contributions &nbsp;·&nbsp; <strong>1</strong>-day current streak &nbsp;·&nbsp; <strong>6</strong>-day longest &nbsp;·&nbsp; <strong>22</strong> active days</p>
 
 <p align="center"><sub>Public + private contributions · 11 public repos · 10 stars · refreshed daily</sub></p>
 
 ```text
     DEC     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC
-SUN · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · █ ░ · ░ █ █ █ █ █ · █ ▒ ░ ░ ░
-MON · · · · · · · · ▒ · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · ░ █ ▓ █ █ · █ ░ █ ▒ ▓
-TUE · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ · █ █ █ █ ▓ ▓ · ▒ █ █
-WED · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · █ █ · · · · · · █ █ █ █ ░ · ▒ ▒ ·
-THU · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▓ ▓ · · · · █ █ ▓ █ · ▓ · █ · ▒ ░
-FRI · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▓ ▒ · · · · █ ▒ █ █ ░ █ ▓ █ ▓ █ ·
-SAT · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ ▓ · · █ · █ █ █ █ · ▓ █ ░ █ █ ·
+SUN · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · █ · · · · · · · · · ·
+MON · · · · · · · · ▒ · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · ░ · · · · · · · · · ·
+TUE · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ░ · · · · · · · · · · ·
+WED · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ █ · · · · · · · · · · · · · · ·
+THU · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▓ ▓ · · · · · ░ · · · · · · · · ░
+FRI · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ ▒ · · · · ░ · █ · · · · ▓ · · ·
+SAT · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ▒ ▓ · · ▓ · █ · █ · · · · · · · ·
     · none   ░ 1–2   ▒ 3–5   ▓ 6–9   █ 10+
 ```
 <!-- COMMITS:END -->
