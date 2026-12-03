@@ -37,52 +37,62 @@ Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa. Op
 <table>
   <tr>
     <td width="50%" valign="top">
-      <sub><code>WEB APP</code></sub>
-      <h3>Pana</h3>
-      <p>Zero-code website builder: pick a designed site, drop in content, tune variants and palettes, publish in minutes.</p>
-      <sub><code>Next.js</code> · <code>React</code> · <code>TypeScript</code> · <code>Prisma</code></sub>
-      <p><a href="https://aayushnp.com/project/11">Case study →</a></p>
+      <a href="https://aayushnp.com/project/11">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/11-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/11-light.svg">
+          <img src="./assets/projects/11-light.svg" alt="Pana — zero-code website builder built with Next.js, React, TypeScript and Prisma" width="100%">
+        </picture>
+      </a>
     </td>
     <td width="50%" valign="top">
-      <sub><code>MARKETPLACE</code></sub>
-      <h3>Sajilo Damak</h3>
-      <p>Damak-only services marketplace: verified pros, direct booking, quote requests and ward-level coverage.</p>
-      <sub><code>React</code> · <code>TypeScript</code> · <code>Express</code> · <code>PostgreSQL</code></sub>
-      <p><a href="https://aayushnp.com/project/7">Case study →</a></p>
-    </td>
-  </tr>
-  <tr><td colspan="2"><hr></td></tr>
-  <tr>
-    <td width="50%" valign="top">
-      <sub><code>CLIENT WORK</code></sub>
-      <h3>Crystal Cabin</h3>
-      <p>Booking site for a Canadian car-detailing business: packages, a proof-of-work gallery, and a scheduling flow.</p>
-      <sub><code>React</code> · <code>TypeScript</code> · <code>Node.js</code> · <code>GSAP</code></sub>
-      <p><a href="https://crystalcabindetailing.ca/">View site →</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <sub><code>ED-TECH</code></sub>
-      <h3>Excurion</h3>
-      <p>Virtual classroom with live lessons and an infinite collaborative whiteboard, built to stay out of the way.</p>
-      <sub><code>React</code> · <code>TypeScript</code> · <code>tldraw</code></sub>
-      <p><a href="https://www.excurion.com/">View site →</a></p>
+      <a href="https://aayushnp.com/project/7">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/7-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/7-light.svg">
+          <img src="./assets/projects/7-light.svg" alt="Sajilo Damak — services marketplace built with React, TypeScript, Express and PostgreSQL" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
-  <tr><td colspan="2"><hr></td></tr>
   <tr>
     <td width="50%" valign="top">
-      <sub><code>GAME / 3D</code></sub>
-      <h3>AURORA Cube</h3>
-      <p>Interactive 3D Rubik's Cube studio: scrambles, a step-by-step solve guide, timer and statistics.</p>
-      <sub><code>React</code> · <code>Three.js</code> · <code>TypeScript</code> · <code>Zustand</code></sub>
-      <p><a href="https://cube-sim.aayushnp.com">View site →</a></p>
+      <a href="https://crystalcabindetailing.ca/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg">
+          <img src="./assets/projects/1-light.svg" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
+        </picture>
+      </a>
     </td>
     <td width="50%" valign="top">
-      <sub><code>TOOL</code></sub>
-      <h3>Signature</h3>
-      <p>Draw a signature, download a cropped, transparent PNG. Stabilized strokes, everything stays local.</p>
-      <sub><code>Canvas</code> · <code>Vanilla JS</code></sub>
-      <p><a href="https://signature.aayushnp.com">View site →</a></p>
+      <a href="https://www.excurion.com/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/3-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/3-light.svg">
+          <img src="./assets/projects/3-light.svg" alt="Excurion — virtual classroom with collaborative whiteboard built with React, TypeScript and tldraw" width="100%">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://cube-sim.aayushnp.com">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg">
+          <img src="./assets/projects/9-light.svg" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
+        </picture>
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://signature.aayushnp.com">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/114-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/114-light.svg">
+          <img src="./assets/projects/114-light.svg" alt="Signature — signature generator built with Canvas and vanilla JavaScript" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
 </table>
@@ -104,11 +114,11 @@ Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa. Op
 
 <!-- LANGUAGES:START -->
 ```text
-TypeScript  █████████████████████████████████░░░░░░░  83.7%
-CSS         ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   7.0%
-JavaScript  ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   4.2%
-PLpgSQL     █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   3.4%
-HTML        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1.6%
+TypeScript  ███████████████████████████░░░░░░░░░░░░░  66.5%
+JavaScript  ████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  20.0%
+CSS         ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   8.3%
+PLpgSQL     █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   2.7%
+HTML        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
 ```
 <!-- LANGUAGES:END -->
 

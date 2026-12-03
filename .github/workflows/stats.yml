@@ -18,7 +18,7 @@ jobs:
           node-version: 20
       - run: node scripts/stats.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
       - run: |
           if git diff --quiet -- README.md; then exit 0; fi
           git config user.name "github-actions[bot]"
