@@ -1,7 +1,7 @@
 // Generates the contribution card used by the profile README.
 // Run: GITHUB_TOKEN=... node scripts/stats.mjs
 // The scheduled workflow (.github/workflows/stats.yml) runs this daily.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,23 +76,6 @@ while (idx >= 0 && days[idx].contributionCount > 0) {
 
 const repos = user.repositories;
 const stars = repos.nodes.reduce((n, r) => n + r.stargazerCount, 0);
-const languageBytes = new Map();
-for (const repo of repos.nodes) {
-  for (const edge of repo.languages.edges) {
-    const name = edge.node.name;
-    languageBytes.set(name, (languageBytes.get(name) || 0) + edge.size);
-  }
-}
-const totalBytes = [...languageBytes.values()].reduce((a, b) => a + b, 0) || 1;
-const languages = [...languageBytes.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 5)
-  .map(([name, bytes]) => ({
-    name,
-    bytes,
-    pct: (bytes / totalBytes) * 100,
-    color: repos.nodes.flatMap((r) => r.languages.edges).find((e) => e.node.name === name)?.node.color || '#888888',
-  }));
 
 const updated = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 
@@ -106,13 +89,6 @@ const themes = {
     accent: '#b54a2c', empty: '#e6d8ba',
   },
 };
-
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 
 const level = (n, accent, empty) => (n ? accent : empty);
 const levelOpacity = (n) => (n === 0 ? 1 : n < 3 ? 0.25 : n < 6 ? 0.5 : n < 10 ? 0.75 : 1);
@@ -187,28 +163,6 @@ const commitsCard = (t) => {
 for (const [name, theme] of Object.entries(themes)) {
   writeFileSync(join(out, `commits-${name}.svg`), commitsCard(theme));
 }
-
-const languageLines = languages
-  .map((l) => {
-    const filled = Math.round((l.pct / 100) * 40);
-    const bar = '█'.repeat(filled) + '░'.repeat(40 - filled);
-    return `${l.name.padEnd(Math.max(...languages.map((x) => x.name.length), 6))}  ${bar}  ${l.pct.toFixed(1).padStart(4)}%`;
-  })
-  .join('\n');
-const languagesBlock = ['```text', ...languageLines.split('\n'), '```'].join('\n');
-
-let readme = readFileSync(join(root, 'README.md'), 'utf8');
-{
-  const startMarker = '<!-- LANGUAGES:START -->';
-  const endMarker = '<!-- LANGUAGES:END -->';
-  const re = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
-  if (!re.test(readme)) {
-    console.error('stats: missing LANGUAGES markers in README.md');
-    process.exit(1);
-  }
-  readme = readme.replace(re, `${startMarker}\n${languagesBlock}\n${endMarker}`);
-}
-writeFileSync(join(root, 'README.md'), readme);
 
 console.log(
   `stats: ${calendar.totalContributions} contributions, ${current}d current, ${longest}d longest, ${activeDays} active days, ${repos.totalCount} repos, ${stars} stars -> assets/commits-*.svg`

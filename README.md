@@ -22,9 +22,9 @@
 
 ## 01 — About
 
-**Aayush Neupane** — also known as **Aayush NP** or **aayushnp** — is a web and game developer from Jhapa, Nepal. He builds fast, usable websites with **React** and **TypeScript**, games in **Unity**, and the occasional **ESP32** hardware project.
+**Aayush Neupane** — also known as **Aayush NP** or **aayushnp** — is a web and game developer from Jhapa, Nepal. He likes turning ideas into things people can actually use, from clean and reliable websites to games worth playing.
 
-Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa. Open for freelance web work and replying within ~24 hours.
+He builds fast, usable websites with **React** and **TypeScript**, games in **Unity**, and the occasional **ESP32** hardware project. Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa — open for freelance web work and replying within ~24 hours.
 
 <p>
   <kbd>Jhapa, Nepal</kbd>
@@ -103,26 +103,14 @@ Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa. Op
 
 | Frontend | Backend & Data | Tools | Games & Hardware |
 |:--|:--|:--|:--|
-| **React**<br><sub>Home base</sub> | **Node.js**<br><sub>APIs and scripts</sub> | **Git**<br><sub>Commit early, often</sub> | **Unity / C#**<br><sub>Game-dev era</sub> |
+| **React**<br><sub>Home base</sub> | **Node.js**<br><sub>APIs, scripts, realtime</sub> | **Git**<br><sub>Commit early, often</sub> | **Unity / C#**<br><sub>Game-dev era</sub> |
 | **TypeScript**<br><sub>Mistakes caught early</sub> | **Express**<br><sub>Small, fast servers</sub> | **Vite**<br><sub>Instant reloads</sub> | **Three.js**<br><sub>3D on the web</sub> |
 | **Next.js**<br><sub>SEO and speed</sub> | **PostgreSQL**<br><sub>Where data lives</sub> | **Figma**<br><sub>Layouts before code</sub> | **Python**<br><sub>Scripts and automation</sub> |
 | **Tailwind CSS**<br><sub>I think in utilities</sub> | **Supabase**<br><sub>Auth + Postgres</sub> | **Linux**<br><sub>Daily driver</sub> | **ESP32 / IoT**<br><sub>Hardware that blinks</sub> |
 | **Framer Motion**<br><sub>Motion that feels right</sub> | **Prisma**<br><sub>Typed queries</sub> | **Docker**<br><sub>Reproducible environments</sub> | **tldraw**<br><sub>Infinite whiteboards</sub> |
 | **GSAP**<br><sub>Scroll choreography</sub> | **Neon**<br><sub>Serverless Postgres</sub> | **Cloudflare**<br><sub>Where this site lives</sub> | **Recharts**<br><sub>Data worth seeing</sub> |
 
-## 04 — Languages
-
-<!-- LANGUAGES:START -->
-```text
-TypeScript  ███████████████████████████░░░░░░░░░░░░░  66.5%
-JavaScript  ████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  20.0%
-CSS         ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   8.3%
-PLpgSQL     █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   2.7%
-HTML        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1.8%
-```
-<!-- LANGUAGES:END -->
-
-## 05 — Commits
+## 04 — Commits
 
 <!-- COMMITS:START -->
 <picture>
@@ -134,18 +122,24 @@ HTML        █░░░░░░░░░░░░░░░░░░░░░�
 <p align="center"><sub>Public contributions · refreshed daily from the GitHub API</sub></p>
 <!-- COMMITS:END -->
 
-## 06 — Now
+## 05 — Now
 
-> **Shipping** [Sajilo Damak](https://aayushnp.com/project/7) — a Damak-only services marketplace. **Learning** offensive-security basics. **Off the clock** — streets, skies and gardens around Jhapa with a camera.
+> **Shipping** [Sajilo Damak](https://aayushnp.com/project/7) — a Damak-only services marketplace. **Learning** offensive-security basics. **Off the clock** — streets, skies and gardens around Jhapa with a camera. **Open for** freelance web & game projects — replies within ~24 hours.
 
-## 07 — Elsewhere
+## 06 — Elsewhere
 
 <p align="center">
   <a href="https://github.com/Aayush-neupane">GitHub</a>
   &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/aayushnp/">LinkedIn</a>
   &nbsp;·&nbsp;
+  <a href="https://www.facebook.com/khatra.manxey.071129">Facebook</a>
+  &nbsp;·&nbsp;
   <a href="https://www.instagram.com/aayushh.np">Instagram</a>
+</p>
+
+<p align="center">
+  <sub><a href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project.">WhatsApp</a> · <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></sub>
 </p>
 
 ---
