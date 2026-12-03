@@ -151,14 +151,14 @@ const commitsCard = (t) => {
         .join('')
     )
     .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none" role="img" aria-label="${calendar.totalContributions} contributions in the last year. Current streak ${current} days, longest streak ${longest} days.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" fill="none" role="img" aria-label="${calendar.totalContributions} public and private contributions in the last year. Current streak ${current} days, longest streak ${longest} days.">
   <style>
     .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
     .serif { font-family: Georgia, "Times New Roman", serif; }
     .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   </style>
   <rect x="0.5" y="0.5" width="1199" height="399" rx="18" fill="${t.bg}" stroke="${t.border}" />
-  <text x="48" y="48" class="mono" font-size="11" letter-spacing="2.6" fill="${t.accent}">COMMITS — LAST 12 MONTHS</text>
+  <text x="48" y="48" class="mono" font-size="11" letter-spacing="2.6" fill="${t.accent}">CONTRIBUTIONS — PUBLIC + PRIVATE, LAST 12 MONTHS</text>
   <text x="1152" y="48" class="mono" font-size="10" letter-spacing="1.6" fill="${t.dim}" text-anchor="end">UPDATED ${updated}</text>
 
   <text x="46" y="130" class="serif" font-size="62" letter-spacing="-1" fill="${t.text}">${calendar.totalContributions}</text>
@@ -181,9 +181,9 @@ const commitsCard = (t) => {
   ${cells}
 
   <text x="48" y="370" class="mono" font-size="10" letter-spacing="1.6" fill="${t.dim}">${repos.totalCount} PUBLIC REPOS · ${stars} STARS</text>
-  <text x="1020" y="370" class="mono" font-size="9" fill="${t.dim}">LESS</text>
-  ${[0, 1, 4, 8, 12].map((n, i) => `<rect x="${1062 + i * 18}" y="360" width="12" height="12" rx="2" fill="${level(n, t.accent, t.empty)}" fill-opacity="${levelOpacity(n)}" />`).join('')}
-  <text x="1152" y="370" class="mono" font-size="9" fill="${t.dim}" text-anchor="end">MORE</text>
+  <text x="1000" y="370" class="mono" font-size="9" fill="${t.dim}">LESS</text>
+  ${[0, 1, 4, 8, 12].map((n, i) => `<rect x="${1040 + i * 18}" y="360" width="12" height="12" rx="2" fill="${level(n, t.accent, t.empty)}" fill-opacity="${levelOpacity(n)}" />`).join('')}
+  <text x="1130" y="370" class="mono" font-size="9" fill="${t.dim}">MORE</text>
 </svg>
 `;
 };
