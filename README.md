@@ -130,7 +130,7 @@ HTML        █░░░░░░░░░░░░░░░░░░░░░�
 <!-- COMMITS:START -->
 <p align="center"><strong>222</strong> contributions &nbsp;·&nbsp; <strong>1</strong>-day current streak &nbsp;·&nbsp; <strong>6</strong>-day longest &nbsp;·&nbsp; <strong>22</strong> active days</p>
 
-<p align="center"><sub>Public + private contributions · 11 public repos · 10 stars · refreshed daily</sub></p>
+<p align="center"><sub>Public contributions · 11 public repos · 10 stars · refreshed daily</sub></p>
 
 ```text
     DEC     JAN       FEB     MAR     APR     MAY       JUN     JUL     AUG       SEP     OCT       NOV     DEC

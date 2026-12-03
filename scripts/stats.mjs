@@ -16,12 +16,6 @@ if (!token) {
 const query = `
 query($login: String!) {
   user(login: $login) {
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
-    }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       totalCount
       nodes {
@@ -35,44 +29,98 @@ query($login: String!) {
 }
 `;
 
-const res = await fetch('https://api.github.com/graphql', {
-  method: 'POST',
-  headers: {
-    Authorization: `Bearer ${token}`,
-    'Content-Type': 'application/json',
-    'User-Agent': 'aayush-profile-stats',
-  },
-  body: JSON.stringify({ query, variables: { login } }),
-});
+const [res, contributionsRes] = await Promise.all([
+  fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'aayush-profile-stats',
+    },
+    body: JSON.stringify({ query, variables: { login } }),
+  }),
+  fetch(`https://github.com/users/${login}/contributions`, {
+    headers: { 'User-Agent': 'aayush-profile-stats' },
+  }),
+]);
+
 const json = await res.json();
 if (!res.ok || json.errors) {
   console.error('stats: GitHub API failed', json.errors || res.status);
   process.exit(1);
 }
+if (!contributionsRes.ok) {
+  console.error('stats: contribution calendar failed', contributionsRes.status);
+  process.exit(1);
+}
 
 const user = json.data.user;
-const calendar = user.contributionsCollection.contributionCalendar;
-const weeks = calendar.weeks;
-const days = weeks.flatMap((w) => w.contributionDays).sort((a, b) => a.date.localeCompare(b.date));
-const activeDays = days.filter((d) => d.contributionCount > 0).length;
+const repos = user.repositories;
+const stars = repos.nodes.reduce((n, r) => n + r.stargazerCount, 0);
+
+const html = await contributionsRes.text();
+const dateCells = [...html.matchAll(/<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*>/g)].map((m) => m[1]);
+const tooltips = [...html.matchAll(/<tool-tip[^>]*for="contribution-day-component[^"]*"[^>]*>([\s\S]*?)<\/tool-tip>/g)].map(
+  (m) => m[1]
+);
+if (dateCells.length !== tooltips.length || dateCells.length < 300) {
+  console.error(`stats: unexpected contribution calendar (${dateCells.length} cells, ${tooltips.length} tooltips)`);
+  process.exit(1);
+}
+
+const countByDate = new Map();
+for (let i = 0; i < dateCells.length; i += 1) {
+  const text = tooltips[i].replace(/\s+/g, ' ').trim();
+  const match = text.match(/^(No|\d+)\s+contributions?\s+on\s/);
+  if (!match) {
+    console.error('stats: unexpected tooltip', text);
+    process.exit(1);
+  }
+  countByDate.set(dateCells[i], match[1] === 'No' ? 0 : Number(match[1]));
+}
+
+const sortedDates = [...countByDate.keys()].sort();
+const start = new Date(`${sortedDates[0]}T00:00:00Z`);
+const end = new Date(`${sortedDates[sortedDates.length - 1]}T00:00:00Z`);
+const allDays = [];
+for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+  const key = d.toISOString().slice(0, 10);
+  allDays.push({ date: key, contributionCount: countByDate.get(key) || 0 });
+}
+
+const totalContributions = allDays.reduce((n, d) => n + d.contributionCount, 0);
+const activeDays = allDays.filter((d) => d.contributionCount > 0).length;
 
 let longest = 0;
 let run = 0;
-for (const d of days) {
+for (const d of allDays) {
   run = d.contributionCount > 0 ? run + 1 : 0;
   longest = Math.max(longest, run);
 }
 
 let current = 0;
-let idx = days.length - 1;
-if (idx >= 0 && days[idx].contributionCount === 0) idx -= 1;
-while (idx >= 0 && days[idx].contributionCount > 0) {
+let idx = allDays.length - 1;
+if (idx >= 0 && allDays[idx].contributionCount === 0) idx -= 1;
+while (idx >= 0 && allDays[idx].contributionCount > 0) {
   current += 1;
   idx -= 1;
 }
 
-const repos = user.repositories;
-const stars = repos.nodes.reduce((n, r) => n + r.stargazerCount, 0);
+const weeks = [];
+let week = [];
+for (let i = 0; i < start.getUTCDay(); i += 1) week.push({ contributionCount: 0 });
+for (const day of allDays) {
+  week.push(day);
+  if (week.length === 7) {
+    weeks.push({ contributionDays: week });
+    week = [];
+  }
+}
+if (week.length) {
+  while (week.length < 7) week.push({ contributionCount: 0 });
+  weeks.push({ contributionDays: week });
+}
+
 const languageBytes = new Map();
 for (const repo of repos.nodes) {
   for (const edge of repo.languages.edges) {
@@ -97,8 +145,9 @@ const languagesBlock = ['```text', ...languageLines, '```'].join('\n');
 const monthNames = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const monthChars = Array(weeks.length * 2).fill(' ');
 let lastMonthWeek = -10;
-weeks.forEach((week, wi) => {
-  for (const day of week.contributionDays) {
+weeks.forEach((w, wi) => {
+  for (const day of w.contributionDays) {
+    if (!day.date) continue;
     const date = new Date(`${day.date}T00:00:00Z`);
     if (date.getUTCDate() === 1 && wi - lastMonthWeek >= 4) {
       const label = monthNames[date.getUTCMonth()];
@@ -111,14 +160,14 @@ weeks.forEach((week, wi) => {
 
 const glyph = (n) => (n === 0 ? '·' : n <= 2 ? '░' : n <= 5 ? '▒' : n <= 9 ? '▓' : '█');
 const heatRows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((label, dow) => {
-  const cells = weeks.map((week) => `${glyph(week.contributionDays[dow]?.contributionCount || 0)} `).join('');
+  const cells = weeks.map((w) => `${glyph(w.contributionDays[dow]?.contributionCount || 0)} `).join('');
   return `${label} ${cells}`.trimEnd();
 });
 
 const commitsBlock = [
-  `<p align="center"><strong>${calendar.totalContributions.toLocaleString('en-US')}</strong> contributions &nbsp;·&nbsp; <strong>${current}</strong>-day current streak &nbsp;·&nbsp; <strong>${longest}</strong>-day longest &nbsp;·&nbsp; <strong>${activeDays}</strong> active days</p>`,
+  `<p align="center"><strong>${totalContributions.toLocaleString('en-US')}</strong> contributions &nbsp;·&nbsp; <strong>${current}</strong>-day current streak &nbsp;·&nbsp; <strong>${longest}</strong>-day longest &nbsp;·&nbsp; <strong>${activeDays}</strong> active days</p>`,
   '',
-  `<p align="center"><sub>Public + private contributions · ${repos.totalCount} public repos · ${stars} stars · refreshed daily</sub></p>`,
+  `<p align="center"><sub>Public contributions · ${repos.totalCount} public repos · ${stars} stars · refreshed daily</sub></p>`,
   '',
   '```text',
   `    ${monthChars.join('').trimEnd()}`,
@@ -129,17 +178,17 @@ const commitsBlock = [
 
 let readme = readFileSync(join(root, 'README.md'), 'utf8');
 for (const [name, body] of [['LANGUAGES', languagesBlock], ['COMMITS', commitsBlock]]) {
-  const start = `<!-- ${name}:START -->`;
-  const end = `<!-- ${name}:END -->`;
-  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+  const startMarker = `<!-- ${name}:START -->`;
+  const endMarker = `<!-- ${name}:END -->`;
+  const re = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
   if (!re.test(readme)) {
     console.error(`stats: missing ${name} markers in README.md`);
     process.exit(1);
   }
-  readme = readme.replace(re, `${start}\n${body}\n${end}`);
+  readme = readme.replace(re, `${startMarker}\n${body}\n${endMarker}`);
 }
 writeFileSync(join(root, 'README.md'), readme);
 
 console.log(
-  `stats: ${calendar.totalContributions} contributions, ${current}d current, ${longest}d longest, ${activeDays} active days, ${repos.totalCount} repos, ${stars} stars`
+  `stats: ${totalContributions} contributions, ${current}d current, ${longest}d longest, ${activeDays} active days, ${repos.totalCount} repos, ${stars} stars`
 );
