@@ -1,8 +1,8 @@
 <a href="https://aayushnp.com/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img src="./assets/hero-light.svg" alt="Aayush Neupane — also known as Aayush NP or aayushnp — web and game developer from Jhapa, Nepal" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=20261204">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=20261204">
+    <img src="./assets/hero-light.svg?v=20261204" alt="Aayush Neupane — also known as Aayush NP or aayushnp — web and game developer from Jhapa, Nepal" width="100%">
   </picture>
 </a>
 
@@ -39,18 +39,18 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
     <td width="50%" valign="top">
       <a href="https://aayushnp.com/project/11">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/11-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/11-light.svg">
-          <img src="./assets/projects/11-light.svg" alt="Pana — zero-code website builder built with Next.js, React, TypeScript and Prisma" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/11-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/11-light.svg?v=20261204">
+          <img src="./assets/projects/11-light.svg?v=20261204" alt="Pana — zero-code website builder built with Next.js, React, TypeScript and Prisma" width="100%">
         </picture>
       </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://aayushnp.com/project/7">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/7-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/7-light.svg">
-          <img src="./assets/projects/7-light.svg" alt="Sajilo Damak — services marketplace built with React, TypeScript, Express and PostgreSQL" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/7-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/7-light.svg?v=20261204">
+          <img src="./assets/projects/7-light.svg?v=20261204" alt="Sajilo Damak — services marketplace built with React, TypeScript, Express and PostgreSQL" width="100%">
         </picture>
       </a>
     </td>
@@ -59,18 +59,18 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
     <td width="50%" valign="top">
       <a href="https://crystalcabindetailing.ca/">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg">
-          <img src="./assets/projects/1-light.svg" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg?v=20261204">
+          <img src="./assets/projects/1-light.svg?v=20261204" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
         </picture>
       </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://www.excurion.com/">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/3-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/3-light.svg">
-          <img src="./assets/projects/3-light.svg" alt="Excurion — virtual classroom with collaborative whiteboard built with React, TypeScript and tldraw" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/3-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/3-light.svg?v=20261204">
+          <img src="./assets/projects/3-light.svg?v=20261204" alt="Excurion — virtual classroom with collaborative whiteboard built with React, TypeScript and tldraw" width="100%">
         </picture>
       </a>
     </td>
@@ -79,18 +79,18 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
     <td width="50%" valign="top">
       <a href="https://cube-sim.aayushnp.com">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg">
-          <img src="./assets/projects/9-light.svg" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg?v=20261204">
+          <img src="./assets/projects/9-light.svg?v=20261204" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
         </picture>
       </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://signature.aayushnp.com">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/114-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/114-light.svg">
-          <img src="./assets/projects/114-light.svg" alt="Signature — signature generator built with Canvas and vanilla JavaScript" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/114-dark.svg?v=20261204">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/114-light.svg?v=20261204">
+          <img src="./assets/projects/114-light.svg?v=20261204" alt="Signature — signature generator built with Canvas and vanilla JavaScript" width="100%">
         </picture>
       </a>
     </td>
@@ -102,9 +102,9 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 ## 03 — Stack
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-  <img src="./assets/stack-light.svg" alt="Stack: React, TypeScript, Next.js, Three.js, Unity, Supabase, PostgreSQL, Tailwind, Node.js, Prisma, GSAP, Framer Motion, ESP32, Figma, Vite and Cloudflare" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=20261204">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=20261204">
+  <img src="./assets/stack-light.svg?v=20261204" alt="Stack: React, TypeScript, Next.js, Three.js, Unity, Supabase, PostgreSQL, Tailwind, Node.js, Prisma, GSAP, Framer Motion, ESP32, Figma, Vite and Cloudflare" width="100%">
 </picture>
 
 | Frontend | Backend & Data | Tools | Games & Hardware |
@@ -120,9 +120,9 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 
 <!-- COMMITS:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/commits-light.svg">
-  <img src="./assets/commits-light.svg" alt="Public contributions in the last 12 months: contribution calendar, current and longest streaks, and active days" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-dark.svg?v=20261204">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/commits-light.svg?v=20261204">
+  <img src="./assets/commits-light.svg?v=20261204" alt="Public contributions in the last 12 months: contribution calendar, current and longest streaks, and active days" width="100%">
 </picture>
 
 <p align="center"><sub>Public contributions · refreshed daily from the GitHub API</sub></p>
@@ -152,8 +152,8 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 
 <a href="https://aayushnp.com/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
-    <img src="./assets/footer-light.svg" alt="Let's build something — aayushnp.com, open for freelance" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=20261204">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=20261204">
+    <img src="./assets/footer-light.svg?v=20261204" alt="Let's build something — aayushnp.com, open for freelance" width="100%">
   </picture>
 </a>
