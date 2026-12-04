@@ -285,7 +285,7 @@ const stack = (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" heigh
   </defs>
   <rect x=".5" y=".5" width="1199" height="91" rx="14" fill="${t.card}" stroke="${t.border}" />
   <rect x="28" y="34" width="5" height="5" fill="${t.accent}" />
-  <text x="44" y="40" class="mono" font-size="11" letter-spacing="2.8" fill="${t.text}">STACK</text>
+  <text x="44" y="40" class="mono" font-size="11" letter-spacing="2.8" fill="${t.text}">TOOLKIT</text>
   <text x="44" y="58" class="mono" font-size="8" letter-spacing="1.8" fill="${t.dim}">DAILY DRIVERS</text>
   <line x1="168" y1="24" x2="168" y2="68" stroke="${t.border}" />
   <g clip-path="url(#trackClip)" mask="url(#fadeMask)">

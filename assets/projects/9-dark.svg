@@ -13,13 +13,15 @@
   @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
   @keyframes sweep { 0%, 55% { transform: translateX(0); opacity: 0; } 60% { opacity: .7; } 82%, 100% { transform: translateX(760px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .float, .pulse, .blink, .sweep, .ping, .shine-car, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
+    .float, .pulse, .blink, .sweep, .ping, .carShine, .cubeShine, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
     .blink { opacity: 1; }
     .sig { stroke-dashoffset: 0; opacity: 1; }
   }
 
     .cube { animation: cube 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .cubeShine { animation: cubeShine 8s cubic-bezier(.45,.05,.25,1) infinite; }
     @keyframes cube { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+    @keyframes cubeShine { 0%, 55% { opacity: 0; transform: translateX(0); } 60% { opacity: .75; } 82%, 100% { opacity: 0; transform: translateX(420px); } }
     .twinkle { animation: twinkle 3s ease-in-out infinite; }
     .t2 { animation-delay: -1s; }
     .t3 { animation-delay: -2s; }
@@ -47,38 +49,82 @@
 
   <g clip-path="url(#windowClip)">
     
-    <ellipse cx="286" cy="150" rx="120" ry="60" fill="#e0603f" fill-opacity=".06" />
-    <ellipse cx="286" cy="150" rx="126" ry="36" fill="none" stroke="#e0603f" stroke-opacity=".18" stroke-dasharray="2 5" />
+    <defs>
+      <linearGradient id="cubeTop" x1="196" y1="56" x2="360" y2="124" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d9a441" stop-opacity=".5" />
+        <stop offset="1" stop-color="#d9a441" stop-opacity=".18" />
+      </linearGradient>
+      <linearGradient id="cubeLeft" x1="196" y1="90" x2="278" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e0603f" stop-opacity=".46" />
+        <stop offset="1" stop-color="#e0603f" stop-opacity=".14" />
+      </linearGradient>
+      <linearGradient id="cubeRight" x1="360" y1="90" x2="278" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7d9b92" stop-opacity=".4" />
+        <stop offset="1" stop-color="#7d9b92" stop-opacity=".13" />
+      </linearGradient>
+      <linearGradient id="cubeShineGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f0eee9" stop-opacity="0" />
+        <stop offset=".5" stop-color="#f0eee9" stop-opacity=".3" />
+        <stop offset="1" stop-color="#f0eee9" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="cubeGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#e0603f" stop-opacity=".16" />
+        <stop offset="1" stop-color="#e0603f" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="topFaceClip"><polygon points="278,56 360,90 278,124 196,90" /></clipPath>
+    </defs>
+    <ellipse cx="278" cy="140" rx="168" ry="96" fill="url(#cubeGlow)" />
+    <ellipse cx="278" cy="198" rx="150" ry="16" fill="#e0603f" fill-opacity=".06" />
+    <ellipse cx="278" cy="198" rx="150" ry="16" fill="none" stroke="#e0603f" stroke-opacity=".14" />
+    <ellipse cx="278" cy="140" rx="152" ry="43" fill="none" stroke="#e0603f" stroke-opacity=".18" stroke-dasharray="2 7" />
+    <circle cx="430" cy="140" r="2.5" fill="#e0603f" fill-opacity=".8" />
     <text x="48" y="80" class="mono" font-size="6.5" letter-spacing="1.6" fill="#6b6e75">AURORA / 3×3</text>
 
     <g class="cube">
-      <polygon points="286,82 353,110 286,138 219,110" fill="#d9a441" fill-opacity=".26" stroke="#d9a441" stroke-opacity=".6" />
-      <polygon points="219,110 286,138 286,189 219,161" fill="#e0603f" fill-opacity=".22" stroke="#e0603f" stroke-opacity=".55" />
-      <polygon points="353,110 286,138 286,189 353,161" fill="#7d9b92" fill-opacity=".2" stroke="#7d9b92" stroke-opacity=".5" />
-
-      <path d="M264 92L331 120M242 101L309 129M241 129L308 157M263 138L330 166M308 92L241 120M330 101L263 129M331 129L264 157M309 138L242 166"
-        stroke="#121316" stroke-opacity=".4" />
-      <polygon points="286,110 308,119 286,128 264,119" fill="#d9a441" fill-opacity=".55" />
-      <polygon points="242,129 264,138 264,160 242,151" fill="#e0603f" fill-opacity=".5" />
-      <polygon points="308,147 330,138 330,160 308,169" fill="#7d9b92" fill-opacity=".45" />
+      <polygon points="278,56 360,90 278,124 196,90" fill="url(#cubeTop)" stroke="#d9a441" stroke-opacity=".65" />
+      <polygon points="196,90 278,124 278,190 196,156" fill="url(#cubeLeft)" stroke="#e0603f" stroke-opacity=".6" />
+      <polygon points="360,90 278,124 278,190 360,156" fill="url(#cubeRight)" stroke="#7d9b92" stroke-opacity=".55" />
+      <g stroke="#0e0f12" stroke-opacity=".62" stroke-width="1.1"><line x1="250.7" y1="67.3" x2="332.7" y2="101.3" /><line x1="305.3" y1="67.3" x2="223.3" y2="101.3" /><line x1="196.0" y1="112.0" x2="278.0" y2="100.7" /><line x1="223.3" y1="78.7" x2="223.3" y2="167.3" /><line x1="360.0" y1="112.0" x2="278.0" y2="100.7" /><line x1="332.7" y1="78.7" x2="332.7" y2="167.3" /><line x1="223.3" y1="78.7" x2="305.3" y2="112.7" /><line x1="332.7" y1="78.7" x2="250.7" y2="112.7" /><line x1="196.0" y1="134.0" x2="278.0" y2="145.3" /><line x1="250.7" y1="67.3" x2="250.7" y2="178.7" /><line x1="360.0" y1="134.0" x2="278.0" y2="145.3" /><line x1="305.3" y1="67.3" x2="305.3" y2="178.7" /></g>
+      <g clip-path="url(#topFaceClip)">
+        <rect x="-120" y="44" width="100" height="90" fill="url(#cubeShineGrad)" class="cubeShine" />
+      </g>
+      <polygon points="278,84 306,95 278,106 250,95" fill="#121316" fill-opacity=".18" />
+      <polygon points="224,112 250,123 250,149 224,138" fill="#121316" fill-opacity=".2" />
+      <polygon points="306,134 332,123 332,149 306,160" fill="#121316" fill-opacity=".18" />
     </g>
 
-    <g class="twinkle"><circle cx="176" cy="88" r="1.6" fill="#d9a441" /></g>
-    <g class="twinkle t2"><circle cx="404" cy="170" r="1.6" fill="#7d9b92" /></g>
-    <g class="twinkle t3"><circle cx="164" cy="174" r="1.2" fill="#e0603f" /></g>
+    <g class="twinkle"><circle cx="164" cy="74" r="1.6" fill="#d9a441" /></g>
+    <g class="twinkle t2"><circle cx="400" cy="168" r="1.6" fill="#7d9b92" /></g>
+    <g class="twinkle t3"><circle cx="154" cy="176" r="1.2" fill="#e0603f" /></g>
 
-    <rect x="420" y="64" width="132" height="120" rx="6" fill="#17181c" stroke="#26282d" />
+    <rect x="424" y="64" width="132" height="134" rx="7" fill="#17181c" stroke="#26282d" />
     <text x="434" y="82" class="mono" font-size="6" letter-spacing="1.2" fill="#6b6e75">TIMER</text>
-    <text x="432" y="110" class="serif" font-size="26" fill="#f0eee9">42.18</text>
-    <line x1="434" y1="120" x2="538" y2="120" stroke="#26282d" />
+    <circle cx="540" cy="98" r="10" fill="none" stroke="#26282d" />
+    <circle cx="540" cy="98" r="10" fill="none" stroke="#e0603f" stroke-dasharray="42 63" transform="rotate(-90 540 98)" />
+    <text x="432" y="110" class="serif" font-size="28" fill="#f0eee9">42.18</text>
+    <line x1="434" y1="120" x2="542" y2="120" stroke="#26282d" />
     <text x="434" y="136" class="mono" font-size="6" fill="#6b6e75">MOVES</text>
     <text x="534" y="136" class="mono" font-size="7" fill="#f0eee9" text-anchor="end">18</text>
     <text x="434" y="152" class="mono" font-size="6" fill="#6b6e75">BEST</text>
     <text x="534" y="152" class="mono" font-size="7" fill="#e0603f" text-anchor="end">31.04</text>
-    <rect x="434" y="164" width="72" height="12" rx="6" fill="#e0603f" fill-opacity=".14" />
-    <text x="470" y="172.5" class="mono" font-size="5.4" letter-spacing=".8" fill="#e0603f" text-anchor="middle">SCRAMBLE</text>
+    <rect x="434" y="164" width="78" height="14" rx="7" fill="#e0603f" fill-opacity=".14" />
+    <circle cx="444" cy="171" r="2" fill="#e0603f" />
+    <text x="476" y="173.5" class="mono" font-size="5.4" letter-spacing=".8" fill="#e0603f" text-anchor="middle">SCRAMBLE</text>
 
-    <text x="48" y="186" class="mono" font-size="6" letter-spacing="1.2" fill="#6b6e75">R · U · F · L · B · D</text>
+    <rect x="48" y="194" width="24" height="14" rx="4" fill="#17181c" fill-opacity="1" stroke="#26282d" />
+    <text x="60" y="203.8" class="mono" font-size="7" fill="#9a9ca3" text-anchor="middle">R</text>
+    <rect x="78" y="194" width="24" height="14" rx="4" fill="#17181c" fill-opacity="1" stroke="#26282d" />
+    <text x="90" y="203.8" class="mono" font-size="7" fill="#9a9ca3" text-anchor="middle">U</text>
+    <rect x="108" y="194" width="24" height="14" rx="4" fill="#e0603f" fill-opacity=".9" stroke="#e0603f" />
+    <text x="120" y="203.8" class="mono" font-size="7" fill="#121316" text-anchor="middle">F'</text>
+    <rect x="138" y="194" width="24" height="14" rx="4" fill="#17181c" fill-opacity="1" stroke="#26282d" />
+    <text x="150" y="203.8" class="mono" font-size="7" fill="#9a9ca3" text-anchor="middle">L</text>
+    <rect x="168" y="194" width="24" height="14" rx="4" fill="#17181c" fill-opacity="1" stroke="#26282d" />
+    <text x="180" y="203.8" class="mono" font-size="7" fill="#9a9ca3" text-anchor="middle">D'</text>
+    <rect x="198" y="194" width="24" height="14" rx="4" fill="#17181c" fill-opacity="1" stroke="#26282d" />
+    <text x="210" y="203.8" class="mono" font-size="7" fill="#9a9ca3" text-anchor="middle">B</text>
+    <text x="244" y="204" class="mono" font-size="6" letter-spacing="1.2" fill="#6b6e75">MOVE LOG · SCRAMBLED</text>
+    <text x="48" y="180" class="mono" font-size="6" letter-spacing="1.2" fill="#6b6e75">TIME ATTACK</text>
   
     <rect x="-170" y="53" width="170" height="158" fill="url(#sweepGrad)" class="sweep" />
   </g>

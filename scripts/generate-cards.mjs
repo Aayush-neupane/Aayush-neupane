@@ -216,41 +216,61 @@ const previews = {
   `,
 
   crystal: (t) => `
+    <defs>
+      <linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${t.accent}" stop-opacity=".34" />
+        <stop offset=".55" stop-color="${t.accent}" stop-opacity=".16" />
+        <stop offset="1" stop-color="${t.accent}" stop-opacity=".06" />
+      </linearGradient>
+      <linearGradient id="carShineGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${t.text}" stop-opacity="0" />
+        <stop offset=".5" stop-color="${t.text}" stop-opacity=".38" />
+        <stop offset="1" stop-color="${t.text}" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="carBodyClip">
+        <path d="M206 198c0-11 8-19 19-19h23l34-40c5-6 12-9 20-9h54c8 0 15 3 20 9l34 40h42l20 5c6 2 10 7 10 14H206z" />
+      </clipPath>
+    </defs>
     <path d="M46 200L190 64M110 212L254 64M174 212L318 64M238 212L382 64M302 212L446 64M366 212L510 64M430 212L574 64" stroke="${t.text}" stroke-opacity=".035" />
     <text x="48" y="78" class="mono" font-size="6.5" letter-spacing="1.6" fill="${t.dim}">CRYSTAL CABIN — DETAILING</text>
-    <g>
-      <path d="M150 176c0-9 7-16 16-16h20l22-28c3-4 8-6 13-6h82c6 0 11 2 15 7l20 27h28c14 0 25 11 25 25v5c0 6-5 10-11 10H161c-6 0-11-5-11-11z" fill="${t.text}" fill-opacity=".07" stroke="${t.text}" stroke-opacity=".24" />
-      <path d="M214 132l17-22c2-3 5-4 8-4h30v26z" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".18" />
-      <path d="M280 106h26c3 0 6 1 8 4l16 22h-50z" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".18" />
-      <line x1="161" y1="160" x2="499" y2="160" stroke="${t.text}" stroke-opacity=".1" />
-      <circle cx="214" cy="188" r="17" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".26" />
-      <circle cx="214" cy="188" r="7" fill="${t.text}" fill-opacity=".2" />
-      <circle cx="452" cy="188" r="17" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".26" />
-      <circle cx="452" cy="188" r="7" fill="${t.text}" fill-opacity=".2" />
-      <rect x="476" y="154" width="22" height="8" rx="4" fill="${t.accent}" fill-opacity=".55" />
-      <rect x="484" y="98" width="10" height="5" rx="2.5" fill="${t.accent}" fill-opacity=".6" />
-    </g>
-    <g class="shine-car">
-      <path d="M210 158l46-52h22l-52 58z" fill="${t.text}" fill-opacity=".06" />
-      <path d="M300 158l34-42h12l-30 42z" fill="${t.text}" fill-opacity=".05" />
-    </g>
-    <g class="twinkle">
-      <path d="M186 84l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${t.accent2}" />
-    </g>
-    <g class="twinkle t2">
-      <path d="M512 78l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="${t.accent}" />
-    </g>
-    <g class="twinkle t3">
-      <path d="M528 148l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${t.sage}" />
-    </g>
+    <ellipse cx="330" cy="207" rx="168" ry="8" fill="${t.text}" fill-opacity=".1" />
+    <line x1="150" y1="204" x2="520" y2="204" stroke="${t.border}" stroke-opacity=".7" />
 
-    <rect x="424" y="64" width="126" height="62" rx="7" fill="${t.card}" stroke="${t.border}" />
+    <path d="M206 198c0-11 8-19 19-19h23l34-40c5-6 12-9 20-9h54c8 0 15 3 20 9l34 40h42l20 5c6 2 10 7 10 14H206z" fill="url(#carPaint)" stroke="${t.accent}" stroke-opacity=".6" />
+    <path d="M258 179l30-38c2-3 6-5 10-5h16v43z" fill="${t.surface}" fill-opacity=".9" stroke="${t.text}" stroke-opacity=".22" />
+    <path d="M306 136h24c4 0 7 2 9 5l22 38h-55z" fill="${t.surface}" fill-opacity=".9" stroke="${t.text}" stroke-opacity=".22" />
+    <line x1="302" y1="136" x2="302" y2="179" stroke="${t.text}" stroke-opacity=".22" />
+    <path d="M258 179l30-38c2-3 6-5 10-5h16" fill="none" stroke="${t.text}" stroke-opacity=".3" />
+    <path d="M306 136h24c4 0 7 2 9 5l22 38" fill="none" stroke="${t.text}" stroke-opacity=".3" />
+    <line x1="330" y1="142" x2="330" y2="192" stroke="${t.text}" stroke-opacity=".14" />
+    <rect x="346" y="154" width="12" height="3" rx="1.5" fill="${t.text}" fill-opacity=".28" />
+    <line x1="230" y1="180" x2="462" y2="180" stroke="${t.text}" stroke-opacity=".12" />
+    <rect x="466" y="168" width="14" height="6" rx="3" fill="${t.accent}" fill-opacity=".7" />
+
+    <g clip-path="url(#carBodyClip)" transform="skewX(-18)">
+      <rect x="-220" y="70" width="170" height="150" fill="url(#carShineGrad)" class="carShine" />
+    </g>
+    <path d="M282 138l22-28c2-3 6-4 9-4h18" fill="none" stroke="${t.text}" stroke-opacity=".28" stroke-width="2" />
+
+    <circle cx="266" cy="190" r="18" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".3" stroke-width="2" />
+    <circle cx="266" cy="190" r="8" fill="${t.text}" fill-opacity=".16" />
+    <path d="M266 182v16M258 190h16" stroke="${t.text}" stroke-opacity=".18" />
+    <circle cx="464" cy="190" r="18" fill="${t.surface}" stroke="${t.text}" stroke-opacity=".3" stroke-width="2" />
+    <circle cx="464" cy="190" r="8" fill="${t.text}" fill-opacity=".16" />
+    <path d="M464 182v16M456 190h16" stroke="${t.text}" stroke-opacity=".18" />
+
+    <g class="twinkle"><path d="M224 84l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="${t.accent2}" /></g>
+    <g class="twinkle t2"><path d="M516 72l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="${t.accent}" /></g>
+    <g class="twinkle t3"><path d="M532 144l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${t.sage}" /></g>
+
+    <rect x="424" y="64" width="128" height="68" rx="7" fill="${t.card}" stroke="${t.border}" />
     <text x="438" y="82" class="mono" font-size="6" letter-spacing="1.4" fill="${t.accent}">FULL DETAIL</text>
-    <text x="438" y="98" class="serif" font-size="16" fill="${t.text}">$180</text>
-    <rect x="438" y="106" width="58" height="10" rx="5" fill="${t.accent}" />
-    <text x="467" y="113.5" class="mono" font-size="5.4" letter-spacing=".8" fill="${t.bg}" text-anchor="middle">BOOK NOW</text>
+    <text x="538" y="82" class="mono" font-size="5.5" letter-spacing="1" fill="${t.dim}" text-anchor="end">45 MIN</text>
+    <text x="438" y="100" class="serif" font-size="17" fill="${t.text}">$180</text>
+    <rect x="438" y="108" width="64" height="12" rx="6" fill="${t.accent}" />
+    <text x="470" y="116.5" class="mono" font-size="5.5" letter-spacing=".8" fill="${t.bg}" text-anchor="middle">BOOK NOW</text>
 
-    <text x="48" y="192" class="mono" font-size="6" letter-spacing="1.4" fill="${t.dim}">CERAMIC · PAINT · INTERIOR</text>
+    <text x="48" y="198" class="mono" font-size="6" letter-spacing="1.4" fill="${t.dim}">CERAMIC · PAINT · INTERIOR</text>
   `,
 
   excurion: (t) => `
@@ -316,40 +336,102 @@ const previews = {
     <text x="414" y="186" class="mono" font-size="6" letter-spacing="1" fill="${t.dim}">TOGETHER · 24 MIN</text>
   `,
 
-  aurora: (t) => `
-    <ellipse cx="286" cy="150" rx="120" ry="60" fill="${t.accent}" fill-opacity=".06" />
-    <ellipse cx="286" cy="150" rx="126" ry="36" fill="none" stroke="${t.accent}" stroke-opacity=".18" stroke-dasharray="2 5" />
+  aurora: (t) => {
+    const T = [278, 56];
+    const R = [360, 90];
+    const B = [278, 124];
+    const L = [196, 90];
+    const L2 = [196, 156];
+    const B2 = [278, 190];
+    const R2 = [360, 156];
+    const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const line = (a, b) =>
+      `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" />`;
+    const grid = [];
+    for (let i = 1; i < 3; i++) {
+      const k = i / 3;
+      grid.push(line(lerp(T, L, k), lerp(R, B, k)));
+      grid.push(line(lerp(T, R, k), lerp(L, B, k)));
+      grid.push(line(lerp(L, L2, k), lerp(T, B2, k)));
+      grid.push(line(lerp(L, T, k), lerp(L2, B2, k)));
+      grid.push(line(lerp(R, R2, k), lerp(T, B2, k)));
+      grid.push(line(lerp(R, T, k), lerp(R2, B2, k)));
+    }
+    return `
+    <defs>
+      <linearGradient id="cubeTop" x1="196" y1="56" x2="360" y2="124" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${t.accent2}" stop-opacity=".5" />
+        <stop offset="1" stop-color="${t.accent2}" stop-opacity=".18" />
+      </linearGradient>
+      <linearGradient id="cubeLeft" x1="196" y1="90" x2="278" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${t.accent}" stop-opacity=".46" />
+        <stop offset="1" stop-color="${t.accent}" stop-opacity=".14" />
+      </linearGradient>
+      <linearGradient id="cubeRight" x1="360" y1="90" x2="278" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${t.sage}" stop-opacity=".4" />
+        <stop offset="1" stop-color="${t.sage}" stop-opacity=".13" />
+      </linearGradient>
+      <linearGradient id="cubeShineGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${t.text}" stop-opacity="0" />
+        <stop offset=".5" stop-color="${t.text}" stop-opacity=".3" />
+        <stop offset="1" stop-color="${t.text}" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="cubeGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="${t.accent}" stop-opacity=".16" />
+        <stop offset="1" stop-color="${t.accent}" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="topFaceClip"><polygon points="278,56 360,90 278,124 196,90" /></clipPath>
+    </defs>
+    <ellipse cx="278" cy="140" rx="168" ry="96" fill="url(#cubeGlow)" />
+    <ellipse cx="278" cy="198" rx="150" ry="16" fill="${t.accent}" fill-opacity=".06" />
+    <ellipse cx="278" cy="198" rx="150" ry="16" fill="none" stroke="${t.accent}" stroke-opacity=".14" />
+    <ellipse cx="278" cy="140" rx="152" ry="43" fill="none" stroke="${t.accent}" stroke-opacity=".18" stroke-dasharray="2 7" />
+    <circle cx="430" cy="140" r="2.5" fill="${t.accent}" fill-opacity=".8" />
     <text x="48" y="80" class="mono" font-size="6.5" letter-spacing="1.6" fill="${t.dim}">AURORA / 3×3</text>
 
     <g class="cube">
-      <polygon points="286,82 353,110 286,138 219,110" fill="${t.accent2}" fill-opacity=".26" stroke="${t.accent2}" stroke-opacity=".6" />
-      <polygon points="219,110 286,138 286,189 219,161" fill="${t.accent}" fill-opacity=".22" stroke="${t.accent}" stroke-opacity=".55" />
-      <polygon points="353,110 286,138 286,189 353,161" fill="${t.sage}" fill-opacity=".2" stroke="${t.sage}" stroke-opacity=".5" />
-
-      <path d="M264 92L331 120M242 101L309 129M241 129L308 157M263 138L330 166M308 92L241 120M330 101L263 129M331 129L264 157M309 138L242 166"
-        stroke="${t.bg}" stroke-opacity=".4" />
-      <polygon points="286,110 308,119 286,128 264,119" fill="${t.accent2}" fill-opacity=".55" />
-      <polygon points="242,129 264,138 264,160 242,151" fill="${t.accent}" fill-opacity=".5" />
-      <polygon points="308,147 330,138 330,160 308,169" fill="${t.sage}" fill-opacity=".45" />
+      <polygon points="278,56 360,90 278,124 196,90" fill="url(#cubeTop)" stroke="${t.accent2}" stroke-opacity=".65" />
+      <polygon points="196,90 278,124 278,190 196,156" fill="url(#cubeLeft)" stroke="${t.accent}" stroke-opacity=".6" />
+      <polygon points="360,90 278,124 278,190 360,156" fill="url(#cubeRight)" stroke="${t.sage}" stroke-opacity=".55" />
+      <g stroke="${t.surface}" stroke-opacity=".62" stroke-width="1.1">${grid.join('')}</g>
+      <g clip-path="url(#topFaceClip)">
+        <rect x="-120" y="44" width="100" height="90" fill="url(#cubeShineGrad)" class="cubeShine" />
+      </g>
+      <polygon points="278,84 306,95 278,106 250,95" fill="${t.bg}" fill-opacity=".18" />
+      <polygon points="224,112 250,123 250,149 224,138" fill="${t.bg}" fill-opacity=".2" />
+      <polygon points="306,134 332,123 332,149 306,160" fill="${t.bg}" fill-opacity=".18" />
     </g>
 
-    <g class="twinkle"><circle cx="176" cy="88" r="1.6" fill="${t.accent2}" /></g>
-    <g class="twinkle t2"><circle cx="404" cy="170" r="1.6" fill="${t.sage}" /></g>
-    <g class="twinkle t3"><circle cx="164" cy="174" r="1.2" fill="${t.accent}" /></g>
+    <g class="twinkle"><circle cx="164" cy="74" r="1.6" fill="${t.accent2}" /></g>
+    <g class="twinkle t2"><circle cx="400" cy="168" r="1.6" fill="${t.sage}" /></g>
+    <g class="twinkle t3"><circle cx="154" cy="176" r="1.2" fill="${t.accent}" /></g>
 
-    <rect x="420" y="64" width="132" height="120" rx="6" fill="${t.card}" stroke="${t.border}" />
+    <rect x="424" y="64" width="132" height="134" rx="7" fill="${t.card}" stroke="${t.border}" />
     <text x="434" y="82" class="mono" font-size="6" letter-spacing="1.2" fill="${t.dim}">TIMER</text>
-    <text x="432" y="110" class="serif" font-size="26" fill="${t.text}">42.18</text>
-    <line x1="434" y1="120" x2="538" y2="120" stroke="${t.border}" />
+    <circle cx="540" cy="98" r="10" fill="none" stroke="${t.border}" />
+    <circle cx="540" cy="98" r="10" fill="none" stroke="${t.accent}" stroke-dasharray="42 63" transform="rotate(-90 540 98)" />
+    <text x="432" y="110" class="serif" font-size="28" fill="${t.text}">42.18</text>
+    <line x1="434" y1="120" x2="542" y2="120" stroke="${t.border}" />
     <text x="434" y="136" class="mono" font-size="6" fill="${t.dim}">MOVES</text>
     <text x="534" y="136" class="mono" font-size="7" fill="${t.text}" text-anchor="end">18</text>
     <text x="434" y="152" class="mono" font-size="6" fill="${t.dim}">BEST</text>
     <text x="534" y="152" class="mono" font-size="7" fill="${t.accent}" text-anchor="end">31.04</text>
-    <rect x="434" y="164" width="72" height="12" rx="6" fill="${t.accent}" fill-opacity=".14" />
-    <text x="470" y="172.5" class="mono" font-size="5.4" letter-spacing=".8" fill="${t.accent}" text-anchor="middle">SCRAMBLE</text>
+    <rect x="434" y="164" width="78" height="14" rx="7" fill="${t.accent}" fill-opacity=".14" />
+    <circle cx="444" cy="171" r="2" fill="${t.accent}" />
+    <text x="476" y="173.5" class="mono" font-size="5.4" letter-spacing=".8" fill="${t.accent}" text-anchor="middle">SCRAMBLE</text>
 
-    <text x="48" y="186" class="mono" font-size="6" letter-spacing="1.2" fill="${t.dim}">R · U · F · L · B · D</text>
-  `,
+    ${['R', 'U', "F'", 'L', "D'", 'B']
+      .map((m, i) => {
+        const x = 48 + i * 30;
+        const active = i === 2;
+        return `<rect x="${x}" y="194" width="24" height="14" rx="4" fill="${active ? t.accent : t.card}" fill-opacity="${active ? '.9' : '1'}" stroke="${active ? t.accent : t.border}" />
+    <text x="${x + 12}" y="203.8" class="mono" font-size="7" fill="${active ? t.bg : t.muted}" text-anchor="middle">${m}</text>`;
+      })
+      .join('\n    ')}
+    <text x="244" y="204" class="mono" font-size="6" letter-spacing="1.2" fill="${t.dim}">MOVE LOG · SCRAMBLED</text>
+    <text x="48" y="180" class="mono" font-size="6" letter-spacing="1.2" fill="${t.dim}">TIME ATTACK</text>
+  `;
+  },
 
   signature: (t) => `
     <rect x="46" y="64" width="508" height="26" rx="6" fill="${t.card}" stroke="${t.border}" />
@@ -384,8 +466,8 @@ const extraStyles = {
   pana: '',
   sajilo: `.ping { animation: ping 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes ping { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.2); } }`,
-  crystal: `.shine-car { animation: carShine 7s ease-in-out infinite; }
-    @keyframes carShine { 0%, 55% { opacity: 0; transform: translateX(-80px); } 70% { opacity: 1; } 85%, 100% { opacity: 0; transform: translateX(120px); } }
+  crystal: `.carShine { animation: carShine 7s cubic-bezier(.45,.05,.25,1) infinite; }
+    @keyframes carShine { 0%, 55% { opacity: 0; transform: translateX(0); } 60% { opacity: .8; } 82%, 100% { opacity: 0; transform: translateX(560px); } }
     .twinkle { animation: twinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .t2 { animation-delay: -1.2s; }
     .t3 { animation-delay: -2.3s; }
@@ -395,7 +477,9 @@ const extraStyles = {
     @keyframes curA { 0%, 100% { transform: translate(0,0); } 30% { transform: translate(28px,-16px); } 65% { transform: translate(12px,10px); } }
     @keyframes curB { 0%, 100% { transform: translate(0,0); } 35% { transform: translate(-26px,12px); } 70% { transform: translate(-8px,-14px); } }`,
   aurora: `.cube { animation: cube 9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .cubeShine { animation: cubeShine 8s cubic-bezier(.45,.05,.25,1) infinite; }
     @keyframes cube { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+    @keyframes cubeShine { 0%, 55% { opacity: 0; transform: translateX(0); } 60% { opacity: .75; } 82%, 100% { opacity: 0; transform: translateX(420px); } }
     .twinkle { animation: twinkle 3s ease-in-out infinite; }
     .t2 { animation-delay: -1s; }
     .t3 { animation-delay: -2s; }
@@ -422,7 +506,7 @@ const commonStyle = `
   @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
   @keyframes sweep { 0%, 55% { transform: translateX(0); opacity: 0; } 60% { opacity: .7; } 82%, 100% { transform: translateX(760px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .float, .pulse, .blink, .sweep, .ping, .shine-car, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
+    .float, .pulse, .blink, .sweep, .ping, .carShine, .cubeShine, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
     .blink { opacity: 1; }
     .sig { stroke-dashoffset: 0; opacity: 1; }
   }

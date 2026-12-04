@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Now — shipping Sajilo Damak, learning offensive security, photographing Jhapa</title>
+  <desc id="desc">Current focus card: shipping Sajilo Damak, a services marketplace; learning offensive-security basics; off the clock, photography around Jhapa. Open for freelance, replies within about 24 hours.</desc>
+  <style>
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .pulse { animation: pulse 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pulse-dot { animation: pulseDot 2.6s ease-out infinite; }
+    .blink { animation: blink 1.2s steps(1) infinite; }
+    .aperture { animation: aperture 22s linear infinite; transform-origin: 0 0; }
+    .shimmer { animation: shimmer 4.5s ease-in-out infinite; }
+    .drift { animation: drift 20s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0% { opacity: .55; transform: scale(.7); } 70%,100% { opacity: 0; transform: scale(2.5); } }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes aperture { to { transform: rotate(360deg); } }
+    @keyframes shimmer { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-12px) scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulse-dot, .blink, .aperture, .shimmer, .drift { animation: none; } .blink { opacity: 1; } }
+  </style>
+  <defs>
+    <clipPath id="cardClip"><rect x=".5" y=".5" width="1199" height="299" rx="18" /></clipPath>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#292721" fill-opacity=".08" />
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b54a2c" stop-opacity=".12" />
+      <stop offset="1" stop-color="#b54a2c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b54a2c" />
+      <stop offset="1" stop-color="#8a6a25" />
+    </linearGradient>
+  </defs>
+
+  <rect x=".5" y=".5" width="1199" height="299" rx="18" fill="#f7efdd" stroke="#d9c8a6" />
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="300" fill="url(#dots)" />
+    <g class="drift"><ellipse cx="1030" cy="250" rx="300" ry="170" fill="url(#glow)" /></g>
+  </g>
+
+  <rect x="48" y="36" width="6" height="6" fill="#b54a2c" />
+  <text x="66" y="43" class="mono" font-size="11" letter-spacing="2.8" fill="#292721">NOW / DEC 2026</text>
+  <text x="1152" y="43" class="mono" font-size="9" letter-spacing="1.8" fill="#938b7d" text-anchor="end">JHAPA, NEPAL · UTC+05:45</text>
+  <line x1="48" y1="66" x2="1152" y2="66" stroke="#d9c8a6" />
+
+  <line x1="408" y1="88" x2="408" y2="218" stroke="#d9c8a6" />
+  <line x1="792" y1="88" x2="792" y2="218" stroke="#d9c8a6" />
+
+  <g>
+    <text x="48" y="98" class="mono" font-size="9" letter-spacing="2" fill="#b54a2c">SHIPPING</text>
+    <text x="48" y="134" class="serif" font-size="26" letter-spacing="-.4" fill="#292721">Sajilo Damak</text>
+    <text x="48" y="158" class="sans" font-size="11.5" fill="#6d675f">a services marketplace for Damak</text>
+    <rect x="48" y="180" width="300" height="4" rx="2" fill="#d9c8a6" />
+    <rect x="48" y="180" width="216" height="4" rx="2" fill="url(#bar)" />
+    <circle cx="264" cy="182" r="4" fill="#b54a2c" class="shimmer" />
+    <text x="48" y="204" class="mono" font-size="8" letter-spacing="1.2" fill="#938b7d">IN PROGRESS · 72%</text>
+  </g>
+
+  <g>
+    <text x="432" y="98" class="mono" font-size="9" letter-spacing="2" fill="#b54a2c">LEARNING</text>
+    <text x="432" y="134" class="serif" font-size="26" letter-spacing="-.4" fill="#292721">Offensive security</text>
+    <text x="432" y="158" class="sans" font-size="11.5" fill="#6d675f">labs · notes · fundamentals</text>
+    <rect x="432" y="176" width="300" height="30" rx="6" fill="#f1e7d1" stroke="#d9c8a6" />
+    <text x="446" y="195" class="mono" font-size="8.5" fill="#938b7d">$ next →</text>
+    <text x="500" y="195" class="mono" font-size="8.5" fill="#6d675f">web fundamentals</text>
+    <rect x="590" y="184" width="5" height="10" fill="#b54a2c" class="blink" />
+    <text x="432" y="220" class="mono" font-size="8" letter-spacing="1.2" fill="#938b7d">ALWAYS A STUDENT</text>
+  </g>
+
+  <g>
+    <text x="816" y="98" class="mono" font-size="9" letter-spacing="2" fill="#b54a2c">OFF THE CLOCK</text>
+    <text x="816" y="134" class="serif" font-size="26" letter-spacing="-.4" fill="#292721">Photography</text>
+    <text x="816" y="158" class="sans" font-size="11.5" fill="#6d675f">streets, skies and gardens around Jhapa</text>
+    <text x="816" y="204" class="mono" font-size="8" letter-spacing="1.2" fill="#938b7d">ONE FRAME AT A TIME</text>
+    <g transform="translate(1088 172)">
+    <circle r="26" stroke="#b54a2c" stroke-opacity=".2" />
+    <circle r="20" stroke="#b54a2c" stroke-opacity=".35" />
+    <g class="aperture"><path d="M0 0L14.00 0.00" stroke="#b54a2c" stroke-opacity=".45" /><path d="M0 0L7.00 12.12" stroke="#b54a2c" stroke-opacity=".45" /><path d="M0 0L-7.00 12.12" stroke="#b54a2c" stroke-opacity=".45" /><path d="M0 0L-14.00 0.00" stroke="#b54a2c" stroke-opacity=".45" /><path d="M0 0L-7.00 -12.12" stroke="#b54a2c" stroke-opacity=".45" /><path d="M0 0L7.00 -12.12" stroke="#b54a2c" stroke-opacity=".45" /></g>
+    <circle r="5" fill="#b54a2c" fill-opacity=".3" />
+  </g>
+  </g>
+
+  <line x1="48" y1="238" x2="1152" y2="238" stroke="#d9c8a6" />
+  <circle cx="52" cy="266" r="3.2" fill="#b54a2c" />
+  <circle cx="52" cy="266" r="3.2" fill="none" stroke="#b54a2c" stroke-width="1.1" class="pulse" />
+  <text x="64" y="270" class="mono" font-size="8.5" letter-spacing="1.6" fill="#6d675f">OPEN FOR FREELANCE · REPLIES ~24H</text>
+  <text x="1152" y="270" class="mono" font-size="9" letter-spacing="1.6" fill="#b54a2c" text-anchor="end">AAYUSHNP.COM ↗</text>
+</svg>

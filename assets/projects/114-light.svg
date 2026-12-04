@@ -13,7 +13,7 @@
   @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
   @keyframes sweep { 0%, 55% { transform: translateX(0); opacity: 0; } 60% { opacity: .7; } 82%, 100% { transform: translateX(760px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .float, .pulse, .blink, .sweep, .ping, .shine-car, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
+    .float, .pulse, .blink, .sweep, .ping, .carShine, .cubeShine, .twinkle, .cur-a, .cur-b, .cube, .sig { animation: none; }
     .blink { opacity: 1; }
     .sig { stroke-dashoffset: 0; opacity: 1; }
   }

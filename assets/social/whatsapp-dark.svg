@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="72" viewBox="0 0 132 72" fill="none" role="img" aria-label="WHATSAPP">
+  <style>
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+    .pulse { animation: pulse 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="131" height="71" rx="12" fill="#121316" stroke="#26282d" />
+  <rect x="12" y="16" width="32" height="32" rx="8" fill="#7d9b92" fill-opacity=".14" />
+  <text x="28" y="37" class="mono" font-size="11" font-weight="700" fill="#7d9b92" text-anchor="middle">WA</text>
+  <text x="54" y="32" class="mono" font-size="9" letter-spacing="1.2" fill="#f0eee9">WHATSAPP</text>
+  <text x="54" y="45" class="mono" font-size="6.3" letter-spacing="1" fill="#6b6e75">OPEN ↗</text>
+  <circle cx="118" cy="18" r="2.5" fill="#7d9b92" class="pulse" />
+  <line x1="54" y1="55" x2="108" y2="55" stroke="#7d9b92" stroke-opacity=".3" />
+</svg>

@@ -22,15 +22,15 @@
 
 ## 01 — About
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg?v=20261205">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg?v=20261205">
+  <img src="./assets/about-light.svg?v=20261205" alt="Aayush Neupane — portrait, turning ideas into things people can actually use. Jhapa, Nepal, UTC+05:45, open for freelance." width="100%">
+</picture>
+
 **Aayush Neupane** — also known as **Aayush NP** or **aayushnp** — is a web and game developer from Jhapa, Nepal. He likes turning ideas into things people can actually use, from clean and reliable websites to games worth playing.
 
 He builds fast, usable websites with **React** and **TypeScript**, games in **Unity**, and the occasional **ESP32** hardware project. Currently shipping **Sajilo Damak**, a services marketplace for Damak, Jhapa — open for freelance web work and replying within ~24 hours.
-
-<p>
-  <kbd>Jhapa, Nepal</kbd>
-  <kbd>UTC+05:45</kbd>
-  <kbd>Open for freelance</kbd>
-</p>
 
 ## 02 — Selected work
 
@@ -59,9 +59,9 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
     <td width="50%" valign="top">
       <a href="https://crystalcabindetailing.ca/">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg?v=20261204">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg?v=20261204">
-          <img src="./assets/projects/1-light.svg?v=20261204" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/1-dark.svg?v=20261205">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/1-light.svg?v=20261205">
+          <img src="./assets/projects/1-light.svg?v=20261205" alt="Crystal Cabin Detailing — client booking site built with React, TypeScript, Node.js and GSAP" width="100%">
         </picture>
       </a>
     </td>
@@ -79,9 +79,9 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
     <td width="50%" valign="top">
       <a href="https://cube-sim.aayushnp.com">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg?v=20261204">
-          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg?v=20261204">
-          <img src="./assets/projects/9-light.svg?v=20261204" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/9-dark.svg?v=20261205">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/9-light.svg?v=20261205">
+          <img src="./assets/projects/9-light.svg?v=20261205" alt="AURORA Cube — 3D Rubik's Cube studio built with React, Three.js, TypeScript and Zustand" width="100%">
         </picture>
       </a>
     </td>
@@ -102,19 +102,16 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 ## 03 — Stack
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=20261204">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=20261204">
-  <img src="./assets/stack-light.svg?v=20261204" alt="Stack: React, TypeScript, Next.js, Three.js, Unity, Supabase, PostgreSQL, Tailwind, Node.js, Prisma, GSAP, Framer Motion, ESP32, Figma, Vite and Cloudflare" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=20261205">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=20261205">
+  <img src="./assets/stack-light.svg?v=20261205" alt="Stack: React, TypeScript, Next.js, Three.js, Unity, Supabase, PostgreSQL, Tailwind, Node.js, Prisma, GSAP, Framer Motion, ESP32, Figma, Vite and Cloudflare" width="100%">
 </picture>
 
-| Frontend | Backend & Data | Tools | Games & Hardware |
-|:--|:--|:--|:--|
-| **React**<br><sub>Home base</sub> | **Node.js**<br><sub>APIs, scripts, realtime</sub> | **Git**<br><sub>Commit early, often</sub> | **Unity / C#**<br><sub>Game-dev era</sub> |
-| **TypeScript**<br><sub>Mistakes caught early</sub> | **Express**<br><sub>Small, fast servers</sub> | **Vite**<br><sub>Instant reloads</sub> | **Three.js**<br><sub>3D on the web</sub> |
-| **Next.js**<br><sub>SEO and speed</sub> | **PostgreSQL**<br><sub>Where data lives</sub> | **Figma**<br><sub>Layouts before code</sub> | **Python**<br><sub>Scripts and automation</sub> |
-| **Tailwind CSS**<br><sub>I think in utilities</sub> | **Supabase**<br><sub>Auth + Postgres</sub> | **Linux**<br><sub>Daily driver</sub> | **ESP32 / IoT**<br><sub>Hardware that blinks</sub> |
-| **Framer Motion**<br><sub>Motion that feels right</sub> | **Prisma**<br><sub>Typed queries</sub> | **Docker**<br><sub>Reproducible environments</sub> | **tldraw**<br><sub>Infinite whiteboards</sub> |
-| **GSAP**<br><sub>Scroll choreography</sub> | **Neon**<br><sub>Serverless Postgres</sub> | **Cloudflare**<br><sub>Where this site lives</sub> | **Recharts**<br><sub>Data worth seeing</sub> |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-board-dark.svg?v=20261205">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-board-light.svg?v=20261205">
+  <img src="./assets/stack-board-light.svg?v=20261205" alt="Stack board: Frontend — React, TypeScript, Next.js, Tailwind CSS, Framer Motion, GSAP. Backend and data — Node.js, Express, PostgreSQL, Supabase, Prisma, Neon. Tools — Git, Vite, Figma, Linux, Docker, Cloudflare. Games and hardware — Unity / C#, Three.js, Python, ESP32 / IoT, tldraw, Recharts." width="100%">
+</picture>
 
 ## 04 — Commits
 
@@ -130,23 +127,48 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 
 ## 05 — Now
 
-> **Shipping** [Sajilo Damak](https://aayushnp.com/project/7) — a Damak-only services marketplace. **Learning** offensive-security basics. **Off the clock** — streets, skies and gardens around Jhapa with a camera. **Open for** freelance web & game projects — replies within ~24 hours.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/now-dark.svg?v=20261205">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/now-light.svg?v=20261205">
+  <img src="./assets/now-light.svg?v=20261205" alt="Now: shipping Sajilo Damak, a services marketplace for Damak; learning offensive-security basics; off the clock, photographing streets, skies and gardens around Jhapa. Open for freelance, replies within ~24 hours." width="100%">
+</picture>
 
 ## 06 — Elsewhere
 
 <p align="center">
-  <a href="https://github.com/Aayush-neupane">GitHub</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/aayushnp/">LinkedIn</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.facebook.com/khatra.manxey.071129">Facebook</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.instagram.com/aayushh.np">Instagram</a>
+  <a href="https://github.com/Aayush-neupane" title="GitHub — Aayush-neupane"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/github-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/github-light.svg?v=20261205">
+    <img src="./assets/social/github-light.svg?v=20261205" alt="GitHub — Aayush-neupane" width="128">
+  </picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/aayushnp/" title="LinkedIn — /in/aayushnp"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/linkedin-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/linkedin-light.svg?v=20261205">
+    <img src="./assets/social/linkedin-light.svg?v=20261205" alt="LinkedIn — /in/aayushnp" width="128">
+  </picture></a>&nbsp;
+  <a href="https://www.facebook.com/khatra.manxey.071129" title="Facebook — khatra.manxey.071129"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/facebook-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/facebook-light.svg?v=20261205">
+    <img src="./assets/social/facebook-light.svg?v=20261205" alt="Facebook — khatra.manxey.071129" width="128">
+  </picture></a>&nbsp;
+  <a href="https://www.instagram.com/aayushh.np" title="Instagram — @aayushh.np"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/instagram-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/instagram-light.svg?v=20261205">
+    <img src="./assets/social/instagram-light.svg?v=20261205" alt="Instagram — @aayushh.np" width="128">
+  </picture></a>&nbsp;
+  <a href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." title="WhatsApp — +977 9862862023"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/whatsapp-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/whatsapp-light.svg?v=20261205">
+    <img src="./assets/social/whatsapp-light.svg?v=20261205" alt="WhatsApp — +977 9862862023" width="128">
+  </picture></a>&nbsp;
+  <a href="mailto:theghostoftheuchiha38@gmail.com" title="Email — theghostoftheuchiha38@gmail.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/social/email-dark.svg?v=20261205">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/social/email-light.svg?v=20261205">
+    <img src="./assets/social/email-light.svg?v=20261205" alt="Email — theghostoftheuchiha38@gmail.com" width="128">
+  </picture></a>
 </p>
 
-<p align="center">
-  <sub><a href="https://wa.me/9779862862023?text=Hi%20Aayush%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project.">WhatsApp</a> · <a href="mailto:theghostoftheuchiha38@gmail.com">Email</a></sub>
-</p>
+<p align="center"><sub>Open for freelance · replies within ~24 hours</sub></p>
 
 ---
 
