@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <a href="https://aayushnp.com/"><strong>Portfolio</strong></a>
+  <a href="https://aayushnp.com/"><strong>Aayush NP — Portfolio</strong></a>
   &nbsp;·&nbsp;
   <a href="https://aayushnp.com/#projects">Projects</a>
   &nbsp;·&nbsp;
