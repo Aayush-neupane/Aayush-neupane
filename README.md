@@ -99,7 +99,13 @@ He builds fast, usable websites with **React** and **TypeScript**, games in **Un
 
 <p align="center"><sub>Full case studies at <a href="https://aayushnp.com/#projects">aayushnp.com/projects</a></sub></p>
 
-## 03 — Skills
+## 03 — Stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
+  <img src="./assets/stack-light.svg" alt="Stack: React, TypeScript, Next.js, Three.js, Unity, Supabase, PostgreSQL, Tailwind, Node.js, Prisma, GSAP, Framer Motion, ESP32, Figma, Vite and Cloudflare" width="100%">
+</picture>
 
 | Frontend | Backend & Data | Tools | Games & Hardware |
 |:--|:--|:--|:--|

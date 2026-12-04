@@ -1,12 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" fill="none" role="img" aria-label="Let's build something. aayushnp.com — open for freelance, replies within 24 hours.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" fill="none" role="img" aria-label="Let's build something. aayushnp.com — open for freelance, replies within 24 hours.">
   <style>
     .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
     .serif { font-family: Georgia, "Times New Roman", serif; }
+    .float { animation: float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pulse { animation: pulse 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pulse-dot { animation: pulseDot 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .shine { animation: shine 6s cubic-bezier(.45,.05,.25,1) infinite; }
+    .drift { animation: drift 18s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .draw { animation: draw 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pulse { 0% { opacity: .5; transform: scale(.7); } 70%,100% { opacity: 0; transform: scale(2.6); } }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes shine { 0%, 62% { transform: translateX(-340px); } 84%, 100% { transform: translateX(340px); } }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-36px,18px) scale(1.12); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .float, .pulse, .pulse-dot, .shine, .drift, .draw { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+    }
   </style>
-  <rect x="0.5" y="0.5" width="1199" height="189" rx="14" fill="#f7efdd" stroke="#d9c8a6" />
-  <text x="48" y="52" class="mono" font-size="11" letter-spacing="3.2" fill="#b54a2c">NEXT</text>
-  <text x="46" y="112" class="serif" font-size="46" letter-spacing="-0.5" fill="#292721">Let's build something.</text>
-  <text x="48" y="148" class="mono" font-size="11" letter-spacing="2" fill="#938b7d">OPEN FOR FREELANCE · REPLIES ~24H</text>
-  <rect x="880" y="66" width="272" height="58" rx="29" fill="#b54a2c" />
-  <text x="1016" y="101" class="mono" font-size="13" letter-spacing="1.6" fill="#ffffff" text-anchor="middle">AAYUSHNP.COM ↗</text>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b54a2c" stop-opacity=".22" />
+      <stop offset="1" stop-color="#b54a2c" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#292721" fill-opacity=".09" />
+    </pattern>
+    <clipPath id="btnClip"><rect x="866" y="70" width="286" height="64" rx="32" /></clipPath>
+    <linearGradient id="btnShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".22" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="1199" height="209" rx="18" fill="#f7efdd" stroke="#d9c8a6" />
+  <rect x=".5" y=".5" width="1199" height="209" rx="18" fill="url(#dots)" />
+  <g class="drift"><ellipse cx="1040" cy="190" rx="330" ry="170" fill="url(#glow)" /></g>
+  <text x="48" y="46" class="mono" font-size="10" letter-spacing="3" fill="#b54a2c">NEXT</text>
+  <line x1="48" y1="60" x2="48" y2="60" stroke="#b54a2c" />
+  <line x1="48" y1="60" x2="610" y2="60" stroke="#b54a2c" stroke-opacity=".4" class="draw" stroke-dasharray="562" stroke-dashoffset="562" />
+  <text x="46" y="118" class="serif" font-size="52" letter-spacing="-.8" fill="#292721">Let's build something.</text>
+  <circle cx="50" cy="151" r="3.5" fill="#b54a2c" />
+  <circle cx="50" cy="151" r="3.5" fill="none" stroke="#b54a2c" stroke-width="1.2" class="pulse" />
+  <text x="62" y="155" class="mono" font-size="9.5" letter-spacing="2" fill="#938b7d">OPEN FOR FREELANCE · REPLIES ~24H</text>
+  <text x="48" y="185" class="mono" font-size="9.5" letter-spacing="1.8" fill="#938b7d">WEB · GAMES · HARDWARE — JHAPA, NEPAL</text>
+
+  <rect x="866" y="70" width="286" height="64" rx="32" fill="#b54a2c" />
+  <g clip-path="url(#btnClip)">
+    <rect x="866" y="70" width="100" height="64" fill="url(#btnShine)" class="shine" />
+  </g>
+  <text x="1000" y="108" class="mono" font-size="12" letter-spacing="1.8" fill="#ffffff" text-anchor="middle">AAYUSHNP.COM</text>
+  <g class="float"><text x="1114" y="107" class="mono" font-size="15" fill="#ffffff">↗</text></g>
+  <text x="1152" y="185" class="mono" font-size="8" letter-spacing="1.5" fill="#938b7d" text-anchor="end">EST. 2022 — STILL SHIPPING</text>
 </svg>

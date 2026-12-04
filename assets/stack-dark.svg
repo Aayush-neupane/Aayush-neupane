@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="92" viewBox="0 0 1200 92" fill="none" role="img" aria-label="Stack: REACT, TYPESCRIPT, NEXT.JS, THREE.JS, UNITY, SUPABASE, POSTGRESQL, TAILWIND, NODE.JS, PRISMA, GSAP, FRAMER MOTION, ESP32, FIGMA, VITE, CLOUDFLARE">
+  <style>
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+    .marquee { animation: slide 65s linear infinite; }
+    @keyframes slide { to { transform: translateX(-1677px); } }
+    @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="trackClip"><rect x="196" y="0" width="956" height="92" /></clipPath>
+    <linearGradient id="edgeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset=".04" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset=".96" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="fadeMask"><rect x="196" y="0" width="956" height="92" fill="url(#edgeFade)" /></mask>
+  </defs>
+  <rect x=".5" y=".5" width="1199" height="91" rx="14" fill="#121316" stroke="#26282d" />
+  <rect x="28" y="34" width="5" height="5" fill="#e0603f" />
+  <text x="44" y="40" class="mono" font-size="11" letter-spacing="2.8" fill="#f0eee9">STACK</text>
+  <text x="44" y="58" class="mono" font-size="8" letter-spacing="1.8" fill="#6b6e75">DAILY DRIVERS</text>
+  <line x1="168" y1="24" x2="168" y2="68" stroke="#26282d" />
+  <g clip-path="url(#trackClip)" mask="url(#fadeMask)">
+    <g class="marquee">
+      <text x="220" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">REACT</text><text x="277" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="306" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">TYPESCRIPT</text><text x="406" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="435" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">NEXT.JS</text><text x="509" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="538" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">THREE.JS</text><text x="621" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="650" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">UNITY</text><text x="707" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="736" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">SUPABASE</text><text x="819" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="848" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">POSTGRESQL</text><text x="948" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="977" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">TAILWIND</text><text x="1060" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1089" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">NODE.JS</text><text x="1163" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1192" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">PRISMA</text><text x="1258" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1287" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">GSAP</text><text x="1335" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1364" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">FRAMER MOTION</text><text x="1490" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1519" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">ESP32</text><text x="1576" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1605" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">FIGMA</text><text x="1662" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1691" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">VITE</text><text x="1739" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1768" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">CLOUDFLARE</text><text x="1868" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1897" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">REACT</text><text x="1954" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="1983" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">TYPESCRIPT</text><text x="2083" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2112" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">NEXT.JS</text><text x="2186" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2215" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">THREE.JS</text><text x="2298" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2327" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">UNITY</text><text x="2384" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2413" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">SUPABASE</text><text x="2496" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2525" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">POSTGRESQL</text><text x="2625" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2654" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">TAILWIND</text><text x="2737" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2766" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">NODE.JS</text><text x="2840" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2869" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">PRISMA</text><text x="2935" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="2964" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">GSAP</text><text x="3012" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="3041" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">FRAMER MOTION</text><text x="3167" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="3196" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">ESP32</text><text x="3253" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="3282" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">FIGMA</text><text x="3339" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="3368" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#e0603f">VITE</text><text x="3416" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+      <text x="3445" y="56" class="mono" font-size="12" letter-spacing="1.2" fill="#9a9ca3">CLOUDFLARE</text><text x="3545" y="56" class="mono" font-size="12" fill="#6b6e75">·</text>
+    </g>
+  </g>
+</svg>
