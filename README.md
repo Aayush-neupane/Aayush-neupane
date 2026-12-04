@@ -9,6 +9,8 @@
 <p align="center">
   <a href="https://aayushnp.com/"><strong>Aayush NP — Portfolio</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://aayushnp.com/about/">About</a>
+  &nbsp;·&nbsp;
   <a href="https://aayushnp.com/#projects">Projects</a>
   &nbsp;·&nbsp;
   <a href="https://aayushnp.com/#/writing">Writing</a>
